@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Nacional · Predicción Táctica F12 · Análisis Profundo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070908;--bg-1:#0d1110;--bg-2:#141817;--bg-3:#1b2020;
+    --line:#222924;--text:#eef2ef;--text-dim:#8f9a93;--text-mute:#5a6560;
+    --accent:#D62B2B;--accent-dim:#8B1A1A;--accent-glow:rgba(214,43,43,0.2);
+    --warn:#ffcc00;--danger:#ff4d4d;--success:#22c55e;--cyan:#06b6d4;--purple:#a855f7;
+    --pitch-a:#0c5a26;--pitch-b:#074319;
+    --radius-s:4px;--radius-m:10px;--radius-l:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg-0);color:var(--text);font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  body{background:radial-gradient(ellipse at top left,rgba(214,43,43,0.06),transparent 50%),radial-gradient(ellipse at bottom right,rgba(90,10,10,0.04),transparent 60%),var(--bg-0);background-attachment:fixed;}
+  ::selection{background:var(--accent);color:#fff;}
+  .wrap{max-width:1280px;margin:0 auto;padding:40px 28px 90px;}
+
+  /* ── HERO ── */
+  .hero{padding:64px 0 52px;text-align:center;position:relative;}
+  .hero::before{content:'';position:absolute;top:10%;left:50%;width:700px;height:700px;background:radial-gradient(circle,rgba(214,43,43,0.065),transparent 60%);transform:translateX(-50%);pointer-events:none;}
+  .hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;margin-bottom:26px;padding:7px 18px;border:1px solid rgba(214,43,43,0.3);border-radius:999px;background:rgba(214,43,43,0.06);}
+  .hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero-title{font-family:'Oswald',sans-serif;font-size:clamp(46px,8vw,88px);font-weight:700;line-height:.9;letter-spacing:-1.5px;text-transform:uppercase;margin-bottom:22px;}
+  .hero-title span{-webkit-text-stroke:1.5px var(--accent);color:transparent;}
+  .hero-sub{font-size:16px;color:var(--text-dim);max-width:680px;margin:0 auto;line-height:1.75;}
+  .hero-sub strong{color:var(--accent);}
+
+  /* ── SECTION ── */
+  .section{margin-bottom:60px;}
+  .sh{display:flex;align-items:center;gap:16px;margin-bottom:30px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .sh-num{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--accent);letter-spacing:-1.5px;min-width:52px;}
+  .sh-text{display:flex;flex-direction:column;}
+  .sh-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+  .sh-sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-top:5px;}
+
+  /* ── GRIDS ── */
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+
+  /* ── CARD ── */
+  .card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);padding:24px;position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;}
+  .card.red::before{background:linear-gradient(90deg,var(--danger),transparent);}
+  .card.amber::before{background:linear-gradient(90deg,var(--warn),transparent);}
+  .card.blue::before{background:linear-gradient(90deg,var(--accent),transparent);}
+  .card.green::before{background:linear-gradient(90deg,var(--success),transparent);}
+  .card.purple::before{background:linear-gradient(90deg,var(--purple),transparent);}
+  .card.cyan::before{background:linear-gradient(90deg,var(--cyan),transparent);}
+  .card.dark{background:var(--bg-2);}
+  .ctag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding:3px 8px;border-radius:3px;}
+  .ctag.red{color:var(--danger);background:rgba(255,77,77,.08);}
+  .ctag.amber{color:var(--warn);background:rgba(255,204,0,.08);}
+  .ctag.blue{color:var(--accent);background:rgba(214,43,43,.08);}
+  .ctag.green{color:var(--success);background:rgba(34,197,94,.08);}
+  .ctag.purple{color:var(--purple);background:rgba(168,85,247,.08);}
+  .ctag.cyan{color:var(--cyan);background:rgba(6,182,212,.08);}
+  .ctitle{font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;line-height:1.2;}
+  .cbody{font-size:13px;color:var(--text-dim);line-height:1.65;}
+  .cbody strong{color:var(--accent);font-weight:600;}
+  .cbody .warn{color:var(--warn);}.cbody .danger{color:var(--danger);}.cbody .ok{color:var(--success);}
+
+  /* ── XI LAYOUT ── */
+  .xi-layout{display:grid;grid-template-columns:1fr 360px;gap:24px;}
+  .pitch-wrap{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-l);padding:22px;}
+  .pitch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  .pitch-head-t{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+  .pitch-head-m{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:1.5px;}
+  .pitch{position:relative;width:100%;aspect-ratio:3/4.1;background:linear-gradient(180deg,var(--pitch-a),var(--pitch-b));border-radius:var(--radius-m);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08),inset 0 0 80px rgba(0,0,0,.35);}
+  .pitch::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 8.33%,rgba(255,255,255,.025) 8.33%,rgba(255,255,255,.025) 16.66%);pointer-events:none;}
+  .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:5;animation:plFade .5s ease backwards;}
+  @keyframes plFade{from{opacity:0;transform:translate(-50%,calc(-50% - 7px))}to{opacity:1;transform:translate(-50%,-50%)}}
+  .pl:nth-child(n+2){animation-delay:calc((var(--i,0)) * .06s);}
+  .pl-dorsal{width:46px;height:46px;background:#fff;color:#D62B2B;border:3px solid var(--accent);border-radius:10px;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;box-shadow:0 0 0 2px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.5);position:relative;transition:transform .15s;}
+  .pl:hover .pl-dorsal{transform:scale(1.1);}
+  .pl-gk .pl-dorsal{background:#1a1a1a;color:var(--warn);border-color:var(--warn);}
+  .pl-name{margin-top:5px;background:rgba(0,0,0,.78);color:#fff;font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;letter-spacing:.8px;padding:3px 8px;border-radius:4px;white-space:nowrap;text-transform:uppercase;border:1px solid rgba(255,255,255,.08);}
+  .pl-conf{margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;}
+  .pl-conf.high{background:rgba(34,197,94,.2);color:var(--success);border:1px solid rgba(34,197,94,.4);}
+  .pl-conf.mid{background:rgba(255,204,0,.2);color:var(--warn);border:1px solid rgba(255,204,0,.4);}
+  .pl-conf.low{background:rgba(255,77,77,.15);color:var(--danger);border:1px solid rgba(255,77,77,.4);}
+  .pl-captain{position:absolute;top:-6px;left:-10px;width:16px;height:16px;border-radius:50%;background:#fff;color:#D62B2B;font-family:'Oswald',sans-serif;font-weight:700;font-size:10px;display:grid;place-items:center;border:2px solid #D62B2B;box-shadow:0 2px 4px rgba(0,0,0,.45);}
+  .pl-badge{position:absolute;top:-7px;right:-9px;font-size:11px;line-height:1;}
+
+  /* ── CONF PANEL ── */
+  .conf-panel{display:flex;flex-direction:column;gap:14px;}
+  .conf-card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px 18px;}
+  .conf-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+  .conf-icon{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-size:14px;flex-shrink:0;}
+  .conf-icon.green{background:var(--success);color:#fff;}.conf-icon.amber{background:var(--warn);color:#000;}
+  .conf-icon.red{background:var(--danger);color:#fff;}.conf-icon.blue{background:var(--accent);color:#fff;}
+  .conf-icon.purple{background:var(--purple);color:#fff;}.conf-icon.cyan{background:var(--cyan);color:#000;}
+  .conf-card-title{font-family:'Oswald',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;flex:1;}
+  .conf-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(34,41,36,.4);}
+  .conf-row:last-child{border-bottom:none;}
+  .conf-dorsal{font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;background:var(--bg-3);border-radius:4px;padding:3px 0;text-align:center;}
+  .conf-name{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.2px;}
+  .conf-sub{font-size:10px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;}
+  .conf-pct{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;white-space:nowrap;}
+  .conf-pct.high{color:var(--success);}.conf-pct.mid{color:var(--warn);}.conf-pct.low{color:var(--danger);}
+
+  /* ── DEP BARS ── */
+  .dep-list{display:flex;flex-direction:column;gap:12px;}
+  .dep-row{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:12px;}
+  .dep-name{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dep-track{height:22px;background:var(--bg-3);border-radius:4px;overflow:hidden;}
+  .dep-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:#fff;letter-spacing:.5px;transition:width .8s ease;}
+  .dep-fill.critical{background:linear-gradient(90deg,var(--danger),#f87171);}
+  .dep-fill.high{background:linear-gradient(90deg,#d97706,#fbbf24);}
+  .dep-fill.medium{background:linear-gradient(90deg,var(--accent),#f87171);}
+  .dep-fill.low{background:linear-gradient(90deg,#16a34a,#4ade80);}
+  .dep-pct{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;text-align:right;}
+
+  /* ── SUB TIMELINE VISUAL ── */
+  .sub-visual{background:var(--bg-2);border-radius:var(--radius-m);padding:22px 20px 18px;margin-top:0;border:1px solid var(--line);}
+  .sv-track{position:relative;height:8px;background:var(--bg-3);border-radius:4px;margin:28px 0 18px;}
+  .sv-track-fill{position:absolute;left:0;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--accent-dim),var(--accent));}
+  .sv-marker{position:absolute;top:-22px;transform:translateX(-50%);}
+  .sv-dot{width:10px;height:10px;border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%);border:2px solid var(--bg-0);cursor:pointer;}
+  .sv-dot.lose{background:var(--danger);}
+  .sv-dot.draw{background:var(--warn);}
+  .sv-dot.double{width:13px;height:13px;box-shadow:0 0 8px var(--accent);}
+  .sv-dot-label{position:absolute;bottom:-20px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-mute);white-space:nowrap;letter-spacing:.5px;}
+  .sv-legend{display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);text-transform:uppercase;letter-spacing:1px;flex-wrap:wrap;}
+  .sv-legend span{display:flex;align-items:center;gap:6px;}
+  .sv-legend-dot{width:9px;height:9px;border-radius:50%;}
+
+  /* ── PLAYER CARD ── */
+  .player-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .player-card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;position:relative;overflow:hidden;transition:all .2s;}
+  .player-card:hover{border-color:var(--accent-dim);transform:translateY(-2px);}
+  .player-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .player-card.threat::before{background:var(--danger);}
+  .player-card.watch::before{background:var(--warn);}
+  .player-card.neutral::before{background:var(--success);}
+  .player-card.bomb::before{background:linear-gradient(90deg,var(--danger),var(--warn),var(--danger));animation:shimmer 2s linear infinite;background-size:200%;}
+  @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+  .pc-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .pc-dorsal{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;flex-shrink:0;}
+  .pc-dorsal.red{background:var(--accent);color:#fff;}
+  .pc-dorsal.warn{background:rgba(255,204,0,.15);color:var(--warn);border:1px solid rgba(255,204,0,.4);}
+  .pc-dorsal.ok{background:rgba(34,197,94,.12);color:var(--success);border:1px solid rgba(34,197,94,.4);}
+  .pc-dorsal.gk{background:#1a1a1a;color:var(--warn);border:1px solid var(--warn);}
+  .pc-info{flex:1;}
+  .pc-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;line-height:1.1;}
+  .pc-pos{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+  .pc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+  .pc-stat{background:var(--bg-2);border-radius:5px;padding:8px 10px;text-align:center;}
+  .pc-stat-v{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;line-height:1;}
+  .pc-stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+  .pc-note{font-size:11.5px;color:var(--text-dim);line-height:1.55;padding-top:10px;border-top:1px solid var(--line);}
+  .pc-note strong{color:var(--accent);}
+  .pc-note .warn{color:var(--warn);}
+  .pc-note .danger{color:var(--danger);}
+  .pc-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.5px;padding:3px 7px;border-radius:3px;text-transform:uppercase;margin-bottom:6px;}
+  .pc-badge.threat{background:rgba(255,77,77,.12);color:var(--danger);border:1px solid rgba(255,77,77,.3);}
+  .pc-badge.watch{background:rgba(255,204,0,.1);color:var(--warn);border:1px solid rgba(255,204,0,.3);}
+  .pc-badge.bomb{background:rgba(255,77,77,.18);color:#fff;border:1px solid var(--danger);animation:pulse 1.5s infinite;}
+
+  /* ── MINUTE HEATMAP ── */
+  .min-heatmap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px;}
+  .mh-block{border-radius:6px;padding:14px 10px;text-align:center;position:relative;overflow:hidden;}
+  .mh-block::before{content:'';position:absolute;inset:0;opacity:.12;}
+  .mh-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.5px;position:relative;}
+  .mh-gc{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;line-height:1;position:relative;margin:4px 0;}
+  .mh-gf{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;position:relative;}
+  .mh-block.hot{background:rgba(255,77,77,.12);border:1px solid rgba(255,77,77,.3);}
+  .mh-block.hot::before{background:var(--danger);}
+  .mh-block.hot .mh-gc{color:var(--danger);}
+  .mh-block.warm{background:rgba(255,204,0,.08);border:1px solid rgba(255,204,0,.25);}
+  .mh-block.warm::before{background:var(--warn);}
+  .mh-block.warm .mh-gc{color:var(--warn);}
+  .mh-block.cool{background:var(--bg-2);border:1px solid var(--line);}
+  .mh-block.cool .mh-gc{color:var(--text-dim);}
+  .mh-block.score{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);}
+  .mh-block.score .mh-gc{color:var(--success);}
+
+  /* ── RISK TABLE ── */
+  .risk-table{width:100%;border-collapse:collapse;margin-top:14px;}
+  .risk-table th{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--text-mute);text-transform:uppercase;padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);}
+  .risk-table td{padding:10px 8px;font-size:12px;border-bottom:1px solid rgba(34,41,36,.4);vertical-align:middle;}
+  .risk-table tr:hover{background:rgba(214,43,43,.03);}
+  .rdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;}
+  .rdot.danger{background:var(--danger);box-shadow:0 0 6px var(--danger);}
+  .rdot.warn{background:var(--warn);box-shadow:0 0 4px var(--warn);}
+  .rdot.ok{background:var(--success);}
+
+  /* ── MATCH STRIP ── */
+  .match-strip{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-bottom:20px;}
+  .ms{padding:8px 4px;text-align:center;border-radius:6px;border:1px solid var(--line);}
+  .ms.L{background:rgba(255,77,77,.08);border-color:rgba(255,77,77,.25);}
+  .ms.E{background:rgba(255,204,0,.07);border-color:rgba(255,204,0,.25);}
+  .ms.V{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.25);}
+  .ms-f{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);text-transform:uppercase;}
+  .ms-sc{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;margin:2px 0;}
+  .ms-sc.L{color:var(--danger);}.ms-sc.E{color:var(--warn);}.ms-sc.V{color:var(--success);}
+  .ms-ri{font-size:8.5px;color:var(--text-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* ── FORMA ── */
+  .forma-strip{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg-2);border-radius:var(--radius-m);border:1px solid var(--line);margin-bottom:20px;}
+  .fd{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-size:9px;font-weight:700;}
+  .fd.D{background:rgba(255,77,77,.14);color:var(--danger);border:1.5px solid rgba(255,77,77,.4);}
+  .fd.E{background:rgba(255,204,0,.15);color:var(--warn);border:1.5px solid rgba(255,204,0,.4);}
+  .fd.V{background:rgba(34,197,94,.15);color:var(--success);border:1.5px solid rgba(34,197,94,.4);}
+
+  /* ── TACTIC PLAN ── */
+  .plan-item{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .plan-item:last-child{border-bottom:none;}
+  .plan-num{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1px var(--accent);min-width:40px;flex-shrink:0;}
+  .plan-content{}
+  .plan-title{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+  .plan-body{font-size:13px;color:var(--text-dim);line-height:1.6;}
+  .plan-body strong{color:var(--accent);font-weight:600;}
+  .plan-body .warn{color:var(--warn);}
+  .plan-body .danger{color:var(--danger);}
+  .plan-body .ok{color:var(--success);}
+
+  /* ── ALERT BOX ── */
+  .alert{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:var(--radius-m);margin-bottom:16px;border-left:3px solid;}
+  .alert.red{background:rgba(255,77,77,.07);border-color:var(--danger);}
+  .alert.amber{background:rgba(255,204,0,.07);border-color:var(--warn);}
+  .alert.green{background:rgba(34,197,94,.07);border-color:var(--success);}
+  .alert-icon{font-size:20px;flex-shrink:0;line-height:1;}
+  .alert-title{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+  .alert-body{font-size:12.5px;color:var(--text-dim);line-height:1.6;}
+  .alert-body strong{color:var(--text);font-weight:600;}
+
+  /* ── FOOTER ── */
+  .footer{margin-top:60px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;flex-wrap:wrap;gap:8px;}
+  .pdf-btn{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:9px 18px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;transition:all .2s;}
+  .pdf-btn:hover{background:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-glow);}
+
+  /* ── P-LINES ── */
+  .p-line{position:absolute;border-color:rgba(255,255,255,.2);border-style:solid;border-width:0;}
+  .p-hw{top:50%;left:0;right:0;border-top-width:1.5px;}
+  .p-circle{top:50%;left:50%;width:22%;aspect-ratio:1;border-width:1.5px;border-radius:50%;transform:translate(-50%,-50%);}
+  .p-box{top:0;left:50%;width:58%;height:15%;border-left-width:1.5px;border-right-width:1.5px;border-bottom-width:1.5px;transform:translateX(-50%);}
+  .p-area{top:0;left:50%;width:26%;height:6%;border-left-width:1.5px;border-right-width:1.5px;border-bottom-width:1.5px;transform:translateX(-50%);}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1060px){.xi-layout{grid-template-columns:1fr;}.g2,.g3{grid-template-columns:1fr;}.player-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:720px){.wrap{padding:18px 14px 60px;}.g4{grid-template-columns:repeat(2,1fr);}.match-strip{grid-template-columns:repeat(6,1fr);}.player-grid{grid-template-columns:1fr;}.min-heatmap{grid-template-columns:repeat(3,1fr);}}
+  /* ══════════════════════════════════════════
+     MOBILE-FIRST ENHANCEMENTS
+     Target: 375px–430px (iPhone/Android)
+  ══════════════════════════════════════════ */
+
+  /* Bottom safe-area padding (iPhone notch) */
+  @supports(padding-bottom: env(safe-area-inset-bottom)){
+    body { padding-bottom: env(safe-area-inset-bottom); }
+  }
+
+  /* Sticky mobile top bar */
+  .mob-topbar {
+    display:none;
+    position:sticky; top:0; z-index:200;
+    background:rgba(7,9,8,0.95);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:10px 16px;
+    align-items:center; justify-content:space-between; gap:10px;
+  }
+  .mob-club {
+    font-family:'Oswald',sans-serif; font-weight:700; font-size:16px;
+    letter-spacing:.5px; display:flex; align-items:center; gap:8px;
+  }
+  .mob-shield {
+    width:28px; height:28px; border-radius:6px;
+    background:linear-gradient(135deg,var(--accent),#6B0F0F);
+    display:grid; place-items:center; font-family:'Oswald',sans-serif;
+    font-weight:700; font-size:10px; color:#fff; flex-shrink:0;
+  }
+  .mob-print-btn {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:7px 12px; border-radius:999px;
+    border:1px solid var(--accent); background:transparent;
+    color:var(--accent); cursor:pointer; white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .mob-print-btn:active { background:var(--accent); color:#fff; }
+
+  /* Section accordion on mobile */
+  .sh { cursor:default; }
+  .sh-toggle {
+    display:none; margin-left:auto; width:32px; height:32px;
+    border-radius:50%; border:1px solid var(--line);
+    background:var(--bg-2); color:var(--text-dim);
+    font-size:16px; cursor:pointer; flex-shrink:0;
+    align-items:center; justify-content:center;
+    transition:transform .3s; -webkit-tap-highlight-color:transparent;
+  }
+  .sh-toggle.open { transform:rotate(180deg); }
+
+  /* Touch-friendly plan items */
+  .plan-item { min-height:44px; }
+  .plan-num { min-width:36px; }
+
+  /* Swipeable match strip → scroll */
+  .match-strip-scroll {
+    display:none;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    gap:8px; padding-bottom:8px;
+    scrollbar-width:none;
+  }
+  .match-strip-scroll::-webkit-scrollbar { display:none; }
+  .match-strip-scroll .ms {
+    min-width:70px; flex-shrink:0; padding:10px 8px;
+  }
+
+  /* Sub timeline on mobile → vertical list */
+  .sub-vis-mobile { display:none; }
+  .sub-vis-mobile .svm-item {
+    display:flex; align-items:center; gap:12px;
+    padding:10px 0; border-bottom:1px solid var(--line);
+  }
+  .sub-vis-mobile .svm-item:last-child { border-bottom:none; }
+  .sub-vis-mobile .svm-min {
+    font-family:'Oswald',sans-serif; font-size:22px; font-weight:700;
+    color:var(--accent); min-width:44px; text-align:right;
+  }
+  .sub-vis-mobile .svm-bar {
+    flex:1; height:10px; background:var(--bg-3); border-radius:5px; overflow:hidden;
+  }
+  .sub-vis-mobile .svm-fill {
+    height:100%; border-radius:5px;
+    background:linear-gradient(90deg,var(--accent-dim),var(--accent));
+  }
+  .sub-vis-mobile .svm-label {
+    font-family:'JetBrains Mono',monospace; font-size:10px;
+    color:var(--text-dim); white-space:nowrap; min-width:36px; text-align:right;
+  }
+
+  /* Risk table → scrollable */
+  .risk-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:6px; }
+  .risk-table-wrap .risk-table { min-width:580px; }
+
+  /* Player cards compact on mobile */
+  .pc-stats-2 { display:none; }
+
+  /* Footer mobile */
+  .footer { flex-direction:column; text-align:center; gap:12px; }
+
+  @media(max-width:600px){
+    /* Show mobile topbar, hide hero badge */
+    .mob-topbar { display:flex; }
+    .hero-badge { display:none; }
+
+    /* Wrap & hero */
+    .wrap { padding:16px 12px 80px; }
+    .hero { padding:28px 0 24px; }
+    .hero-title { font-size:clamp(38px,10vw,52px); letter-spacing:-1px; margin-bottom:14px; }
+    .hero-sub { font-size:14px; line-height:1.6; }
+
+    /* Section heads */
+    .sh { gap:10px; margin-bottom:18px; padding-bottom:12px; }
+    .sh-num { font-size:34px; min-width:42px; }
+    .sh-title { font-size:19px; }
+    .sh-sub { font-size:9.5px; }
+    .sh-toggle { display:flex; }
+    .section-body { transition:opacity .3s; }
+    .section-body.collapsed { display:none; }
+
+    /* All grids → 1 col */
+    .g2,.g3,.g4,.g5,.xi-layout { grid-template-columns:1fr !important; gap:12px !important; }
+    .player-grid { grid-template-columns:1fr !important; gap:10px; }
+    .min-heatmap { grid-template-columns:repeat(3,1fr) !important; gap:4px; }
+
+    /* Cards */
+    .card { padding:16px; }
+    .ctitle { font-size:16px; }
+    .cbody { font-size:13px; }
+
+    /* Match strip → horizontal scroll */
+    .match-strip { display:none; }
+    .match-strip-scroll { display:flex; }
+    .ms-f { font-size:8px; }
+    .ms-sc { font-size:14px; }
+    .ms-ri { font-size:7.5px; }
+
+    /* Forma strip compact */
+    .forma-strip { padding:10px 12px; gap:8px; flex-wrap:wrap; }
+
+    /* Pitch layout: portrait pitch */
+    .pitch { aspect-ratio:3/4.4; }
+    .pl-dorsal { width:36px; height:36px; font-size:14px; border-width:2px; }
+    .pl-name { font-size:8.5px; padding:2px 5px; margin-top:3px; }
+    .pl-conf { font-size:8px; padding:1.5px 5px; }
+    .pl-captain { width:13px; height:13px; font-size:8px; }
+    .pl-badge { font-size:9px; }
+
+    /* Confidence panel */
+    .conf-card { padding:12px 14px; }
+    .conf-row { grid-template-columns:24px 1fr auto; gap:8px; padding:5px 0; }
+    .conf-name { font-size:11.5px; }
+    .conf-sub { font-size:9px; }
+    .conf-pct { font-size:10.5px; }
+    .conf-card-title { font-size:11.5px; }
+
+    /* Sub timeline → mobile version */
+    .sub-visual > div:nth-child(3) { display:none; }
+    .sub-vis-mobile { display:block; }
+
+    /* Dep bars compact */
+    .dep-row { grid-template-columns:90px 1fr 38px; gap:8px; }
+    .dep-name { font-size:11px; }
+    .dep-pct { font-size:13px; }
+    .dep-fill { font-size:8.5px; }
+
+    /* Player cards */
+    .player-card { padding:14px; }
+    .pc-dorsal { width:34px; height:34px; font-size:15px; }
+    .pc-name { font-size:13px; }
+    .pc-stat-v { font-size:16px; }
+    .pc-stat-l { font-size:8.5px; }
+    .pc-note { font-size:11.5px; }
+    .pc-badge { font-size:8px; }
+
+    /* Heatmap blocks */
+    .mh-block { padding:10px 6px; }
+    .mh-label { font-size:9px; }
+    .mh-gc { font-size:22px; }
+    .mh-gf { font-size:9px; }
+
+    /* Alert boxes */
+    .alert { padding:12px 14px; gap:10px; }
+    .alert-icon { font-size:18px; }
+    .alert-title { font-size:12px; }
+    .alert-body { font-size:12px; }
+
+    /* Risk table wrap */
+    .card.amber > table.risk-table { display:none; }
+    .risk-table-wrap { display:block; }
+
+    /* Plan items */
+    .plan-item { gap:10px; padding:12px 0; }
+    .plan-num { font-size:28px; min-width:32px; }
+    .plan-title { font-size:14px; }
+    .plan-body { font-size:12.5px; }
+
+    /* KPI grid */
+    .g4 { grid-template-columns:1fr 1fr !important; gap:8px !important; }
+    .g4 .card { padding:14px !important; }
+    .g4 .card > div:first-child { font-size:8.5px !important; margin-bottom:4px !important; }
+    .g4 .card > div:nth-child(2) { font-size:28px !important; }
+    .g4 .card > div:last-child { font-size:10px !important; }
+
+    /* Footer */
+    .footer { margin-top:40px; font-size:9px; }
+    .pdf-btn { display:block; width:100%; text-align:center; padding:14px; font-size:12px; }
+  }
+
+  @media(max-width:390px){
+    .hero-title { font-size:36px; }
+    .pl-dorsal { width:30px; height:30px; font-size:12px; }
+    .pl-name { font-size:7.5px; max-width:60px; overflow:hidden; text-overflow:ellipsis; }
+    .dep-row { grid-template-columns:76px 1fr 34px; }
+  }
+
+
+  /* ── PRINT ── */
+  @media print{
+    @page{size:A4 portrait;margin:7mm 7mm;}
+    *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;}
+    .pdf-btn{display:none!important;}
+    .hero{padding:18px 0 26px!important;}.section{margin-bottom:22px!important;page-break-inside:avoid;}
+    .card,.conf-card,.player-card{page-break-inside:avoid;}
+    .xi-layout{grid-template-columns:1fr 300px!important;}
+    .g2,.g3{grid-template-columns:1fr 1fr!important;gap:10px!important;}
+    .player-grid{grid-template-columns:repeat(3,1fr)!important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Mobile top bar -->
+<div class="mob-topbar">
+  <div class="mob-club">
+    <div class="mob-shield">EN</div>
+    <div>
+      <div style="font-size:13px;line-height:1;">El Nacional</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1px;">Predicción F12 · Serie B</div>
+    </div>
+  </div>
+  <button class="mob-print-btn" onclick="window.print()">PDF ↓</button>
+</div>
+<div class="wrap">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-badge">Scouting Intelligence · Predicción Táctica · 11 Fechas · Sistema 3-4-1-2</div>
+  <h1 class="hero-title">Predicción<br><span>Táctica F12</span></h1>
+  <p class="hero-sub">
+    Proyección de <strong>El Nacional</strong> para Fecha 12 basada en análisis estadístico profundo de 11 partidos.
+    Balance: <strong style="color:var(--danger)">3 pts · 0V · 3E · 8D</strong> &nbsp;·&nbsp; GF:8 — GC:18 &nbsp;·&nbsp;
+    <strong style="color:var(--warn)">4 expulsiones acumuladas · peor racha activa F7–F11</strong>
+  </p>
+</div>
+
+<!-- ══ 00 BALANCE ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">00</div><div class="sh-text"><div class="sh-title">Balance Completo · 11 Fechas</div><div class="sh-sub">Liga Ecuabet Serie B · Temporada 2026 · Forma reciente crítica</div></div></div>
+
+  <div class="match-strip">
+    <div class="ms L"><div class="ms-f">F1·L</div><div class="ms-sc L">0–1</div><div class="ms-ri">Ind.Jr</div></div>
+    <div class="ms L"><div class="ms-f">F2·V</div><div class="ms-sc L">1–2</div><div class="ms-ri">Portov.</div></div>
+    <div class="ms L"><div class="ms-f">F3·L</div><div class="ms-sc L">1–2</div><div class="ms-ri">CuencaJ</div></div>
+    <div class="ms E"><div class="ms-f">F4·V</div><div class="ms-sc E">1–1</div><div class="ms-ri">Sto.Dom</div></div>
+    <div class="ms E"><div class="ms-f">F5·L</div><div class="ms-sc E">1–1</div><div class="ms-ri">Rojib.</div></div>
+    <div class="ms L"><div class="ms-f">F6·V</div><div class="ms-sc L">1–2</div><div class="ms-ri">Cumbayá</div></div>
+    <div class="ms L"><div class="ms-f">F7·L</div><div class="ms-sc L">1–2</div><div class="ms-ri">Vinotinto</div></div>
+    <div class="ms L"><div class="ms-f">F8·V</div><div class="ms-sc L">0–2</div><div class="ms-ri">Gualac.</div></div>
+    <div class="ms E"><div class="ms-f">F9·L</div><div class="ms-sc E">1–1</div><div class="ms-ri">22 Jul.</div></div>
+    <div class="ms L"><div class="ms-f">F10·V</div><div class="ms-sc L">1–3</div><div class="ms-ri">9 Oct.</div></div>
+    <div class="ms L"><div class="ms-f">F11·V</div><div class="ms-sc L">0–1</div><div class="ms-ri">SanAnt.</div></div>
+
+  <!-- Mobile swipeable match strip -->
+  <div class="match-strip-scroll">
+    <div class="ms L"><div class="ms-f">F1·L</div><div class="ms-sc L">0–1</div><div class="ms-ri">Ind.Jr</div></div>
+    <div class="ms L"><div class="ms-f">F2·V</div><div class="ms-sc L">1–2</div><div class="ms-ri">Portov.</div></div>
+    <div class="ms L"><div class="ms-f">F3·L</div><div class="ms-sc L">1–2</div><div class="ms-ri">CuencaJ</div></div>
+    <div class="ms E"><div class="ms-f">F4·V</div><div class="ms-sc E">1–1</div><div class="ms-ri">Sto.Dom</div></div>
+    <div class="ms E"><div class="ms-f">F5·L</div><div class="ms-sc E">1–1</div><div class="ms-ri">Rojib.</div></div>
+    <div class="ms L"><div class="ms-f">F6·V</div><div class="ms-sc L">1–2</div><div class="ms-ri">Cumbayá</div></div>
+    <div class="ms L"><div class="ms-f">F7·L</div><div class="ms-sc L">1–2</div><div class="ms-ri">Vinotinto</div></div>
+    <div class="ms L"><div class="ms-f">F8·V</div><div class="ms-sc L">0–2</div><div class="ms-ri">Gualac.</div></div>
+    <div class="ms E"><div class="ms-f">F9·L</div><div class="ms-sc E">1–1</div><div class="ms-ri">22 Jul.</div></div>
+    <div class="ms L"><div class="ms-f">F10·V</div><div class="ms-sc L">1–3</div><div class="ms-ri">9 Oct.</div></div>
+    <div class="ms L"><div class="ms-f">F11·V</div><div class="ms-sc L">0–1</div><div class="ms-ri">SanAnt.</div></div>
+  </div>
+  </div>
+
+  <div class="forma-strip">
+    <span style="font-size:9px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;">Últimas 5 →</span>
+    <div style="display:flex;gap:4px;">
+      <div class="fd E">E</div><div class="fd D">D</div><div class="fd D">D</div><div class="fd D">D</div><div class="fd D">D</div>
+    </div>
+    <span style="font-size:11px;color:var(--text-dim);margin-left:6px;"><span style="color:var(--danger);font-weight:600;">4D consecutivas</span> · F7 a F11 · Racha más negativa del torneo</span>
+  </div>
+
+  <div class="g4">
+    <div class="card red" style="padding:18px;"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Puntos</div><div style="font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--danger);line-height:1;">3</div><div style="font-size:11px;color:var(--text-dim);margin-top:6px;">0V · 3E · 8D · 9% efectividad</div></div>
+    <div class="card amber" style="padding:18px;"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">GF · GC</div><div style="font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--warn);line-height:1;">8:18</div><div style="font-size:11px;color:var(--text-dim);margin-top:6px;">−10 diferencia · 10 GC antes del 45'</div></div>
+    <div class="card red" style="padding:18px;"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Expulsiones</div><div style="font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--danger);line-height:1;">4</div><div style="font-size:11px;color:var(--text-dim);margin-top:6px;">León F4 · Piloso F8 · Lozano×2 F8+F10</div></div>
+    <div class="card amber" style="padding:18px;"><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Subs realizadas</div><div style="font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--warn);line-height:1;">39</div><div style="font-size:11px;color:var(--text-dim);margin-top:6px;">3.5 por partido · avg 64' · 78% cuando perdiendo</div></div>
+  </div>
+</section>
+
+<!-- ══ 01 XI PREDICHO ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">01</div><div class="sh-text"><div class="sh-title">XI Predicho · Fecha 12</div><div class="sh-sub">3-4-1-2 · Bloque defensivo inamovible F6–F11 · Cabezas capitán confirmado</div></div></div>
+  <div class="xi-layout">
+    <div class="pitch-wrap">
+      <div class="pitch-head">
+        <div class="pitch-head-t">3-4-1-2 · Pizarra Predicha</div>
+        <div class="pitch-head-m">⚠ = Riesgo tarjeta · © = Capitán</div>
+      </div>
+      <div class="pitch">
+        <div class="p-line p-hw"></div><div class="p-line p-circle"></div>
+        <div class="p-line p-box"></div><div class="p-line p-area"></div>
+        <!-- GK -->
+        <div class="pl pl-gk" style="left:50%;top:88%;">
+          <div class="pl-dorsal">12</div><div class="pl-name">M. VACA</div><div class="pl-conf high">100%</div>
+        </div>
+        <!-- DC x3 -->
+        <div class="pl" style="left:19%;top:70%;">
+          <div class="pl-dorsal"><div class="pl-captain">©</div>4</div><div class="pl-name">R. CABEZAS</div><div class="pl-conf high">98%</div>
+        </div>
+        <div class="pl" style="left:50%;top:70%;">
+          <div class="pl-dorsal"><div class="pl-badge">⚠</div>16</div><div class="pl-name">W. ESTUPIÑÁN</div><div class="pl-conf high">92%</div>
+        </div>
+        <div class="pl" style="left:81%;top:70%;">
+          <div class="pl-dorsal"><div class="pl-badge">⚠</div>59</div><div class="pl-name">R. SAYA</div><div class="pl-conf high">90%</div>
+        </div>
+        <!-- MC x4 -->
+        <div class="pl" style="left:11%;top:50%;">
+          <div class="pl-dorsal"><div class="pl-badge">⚠</div>35</div><div class="pl-name">J. LEÓN</div><div class="pl-conf mid">68%</div>
+        </div>
+        <div class="pl" style="left:37%;top:50%;">
+          <div class="pl-dorsal">50</div><div class="pl-name">J. GUARNIZO</div><div class="pl-conf high">85%</div>
+        </div>
+        <div class="pl" style="left:63%;top:50%;">
+          <div class="pl-dorsal">51</div><div class="pl-name">J. QUINTERO</div><div class="pl-conf high">80%</div>
+        </div>
+        <div class="pl" style="left:89%;top:50%;">
+          <div class="pl-dorsal">14</div><div class="pl-name">T. LARA</div><div class="pl-conf mid">65%</div>
+        </div>
+        <!-- CAM -->
+        <div class="pl" style="left:50%;top:31%;">
+          <div class="pl-dorsal">54</div><div class="pl-name">J. MAYORGA</div><div class="pl-conf mid">72%</div>
+        </div>
+        <!-- FW x2 -->
+        <div class="pl" style="left:28%;top:13%;">
+          <div class="pl-dorsal">28</div><div class="pl-name">F. BORJA</div><div class="pl-conf high">90%</div>
+        </div>
+        <div class="pl" style="left:72%;top:13%;">
+          <div class="pl-dorsal">8</div><div class="pl-name">C. GARRIDO</div><div class="pl-conf high">85%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="conf-panel">
+      <div class="conf-card">
+        <div class="conf-head"><div class="conf-icon green">✓</div><div class="conf-card-title">Titulares seguros</div></div>
+        <div class="conf-row"><div class="conf-dorsal">12</div><div><div class="conf-name">M. VACA</div><div class="conf-sub">GK · Titular ininterrumpido F6–F11</div></div><div class="conf-pct high">100%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">4</div><div><div class="conf-name">R. CABEZAS</div><div class="conf-sub">DC cap. · 11/11 · Nunca sustituido</div></div><div class="conf-pct high">98%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">16</div><div><div class="conf-name">W. ESTUPIÑÁN</div><div class="conf-sub">DC · Bloque fijo F6–F11</div></div><div class="conf-pct high">92%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">59</div><div><div class="conf-name">R. SAYA</div><div class="conf-sub">DC · Bloque fijo F6–F11</div></div><div class="conf-pct high">90%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">28</div><div><div class="conf-name">F. BORJA</div><div class="conf-sub">DC · 4 goles · Max. goleador</div></div><div class="conf-pct high">90%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">50</div><div><div class="conf-name">J. GUARNIZO</div><div class="conf-sub">MC · Sustituido avg 73'</div></div><div class="conf-pct high">85%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">8</div><div><div class="conf-name">C. GARRIDO</div><div class="conf-sub">DC · Titular F6–F7, gol F6</div></div><div class="conf-pct high">85%</div></div>
+      </div>
+      <div class="conf-card">
+        <div class="conf-head"><div class="conf-icon amber">?</div><div class="conf-card-title">Mediocampo en rotación</div></div>
+        <div class="conf-row"><div class="conf-dorsal">51</div><div><div class="conf-name">J. QUINTERO</div><div class="conf-sub">MC · Salida avg 67' · Gol F10</div></div><div class="conf-pct mid">80%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">54</div><div><div class="conf-name">J. MAYORGA</div><div class="conf-sub">CAM · Entra avg 76' · Rotado</div></div><div class="conf-pct mid">72%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">35</div><div><div class="conf-name">J. LEÓN</div><div class="conf-sub">MC · 1 roja + 3 amarillas acum.</div></div><div class="conf-pct mid">68%</div></div>
+        <div class="conf-row"><div class="conf-dorsal">14</div><div><div class="conf-name">T. LARA</div><div class="conf-sub">MC · Sustituido 5x avg 71'</div></div><div class="conf-pct mid">65%</div></div>
+        <div style="font-size:10.5px;color:var(--text-mute);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);line-height:1.6;">Alternativas: #40 Benalcázar o #55 Ortega si León cumple sanción</div>
+      </div>
+      <div class="conf-card">
+        <div class="conf-head"><div class="conf-icon red">🟥</div><div class="conf-card-title">Riesgo disciplinario alto</div></div>
+        <div class="conf-row"><div class="conf-dorsal" style="color:var(--danger);">35</div><div><div class="conf-name">LEÓN #35</div><div class="conf-sub">1 roja (F4) + amarillas F3·F9·F10</div></div><div class="conf-pct low">MUY ALTO</div></div>
+        <div class="conf-row"><div class="conf-dorsal" style="color:var(--warn);">59</div><div><div class="conf-name">SAYA #59</div><div class="conf-sub">Amarillas F6·F7 consecutivas</div></div><div class="conf-pct low">ALTO</div></div>
+        <div class="conf-row"><div class="conf-dorsal" style="color:var(--warn);">16</div><div><div class="conf-name">ESTUPIÑÁN #16</div><div class="conf-sub">3 amarillas acum. F6·F8·F9</div></div><div class="conf-pct low">MEDIO</div></div>
+        <div style="font-size:10.5px;color:var(--text-dim);margin-top:8px;padding-top:8px;border-top:1px solid var(--line);line-height:1.6;">Atacar la banda de <strong style="color:var(--warn);">Saya #59</strong> en los 1–30' es el movimiento táctico de mayor retorno: puede forzar su expulsión y crear superioridad numérica.</div>
+      </div>
+      <div class="conf-card">
+        <div class="conf-head"><div class="conf-icon purple">↔</div><div class="conf-card-title">Banco de alto impacto</div></div>
+        <div class="conf-row"><div class="conf-dorsal">39</div><div><div class="conf-name">NAZARENO #39</div><div class="conf-sub">5x desde banco · Gol 90+3' F7</div></div><div class="conf-pct low">Peligroso</div></div>
+        <div class="conf-row"><div class="conf-dorsal">99</div><div><div class="conf-name">ANGULO #99</div><div class="conf-sub">3x desde banco · MC dinámico</div></div><div class="conf-pct low">Probable</div></div>
+        <div class="conf-row"><div class="conf-dorsal" style="color:var(--danger);">36</div><div><div class="conf-name">LOZANO #36</div><div class="conf-sub">4x banco · 2 ROJAS en &lt;20min</div></div><div class="conf-pct low">BOMBA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 02 ANÁLISIS DE SUSTITUCIONES ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">02</div><div class="sh-text"><div class="sh-title">Análisis de Sustituciones · Profundo</div><div class="sh-sub">39 cambios en 10 fechas (F2 sin datos) · Avg 3.5/partido · 78% cuando perdiendo</div></div></div>
+
+  <div class="g2" style="margin-bottom:20px;">
+    <div class="card blue">
+      <div class="ctag blue">Jugadores más reemplazados</div>
+      <div class="ctitle">Quién sale más del campo</div>
+      <div class="dep-list">
+        <div class="dep-row"><div class="dep-name">#14 LARA</div><div class="dep-track"><div class="dep-fill high" style="width:100%;">5 salidas · avg 71' · 4L 1E</div></div><div class="dep-pct" style="color:var(--warn);">5×</div></div>
+        <div class="dep-row"><div class="dep-name">#28 BORJA</div><div class="dep-track"><div class="dep-fill high" style="width:100%;">5 salidas · avg 73' · 2L 3E</div></div><div class="dep-pct" style="color:var(--warn);">5×</div></div>
+        <div class="dep-row"><div class="dep-name">#51 QUINTERO</div><div class="dep-track"><div class="dep-fill medium" style="width:80%;">4 salidas · avg 67' · 2L 2E</div></div><div class="dep-pct" style="color:var(--accent);">4×</div></div>
+        <div class="dep-row"><div class="dep-name">#8 GARRIDO</div><div class="dep-track"><div class="dep-fill medium" style="width:80%;">4 salidas · avg 64' · 3L 1E</div></div><div class="dep-pct" style="color:var(--accent);">4×</div></div>
+        <div class="dep-row"><div class="dep-name">#50 GUARNIZO</div><div class="dep-track"><div class="dep-fill low" style="width:60%;">4 salidas · avg 74' · 2L 2E</div></div><div class="dep-pct" style="color:var(--success);">4×</div></div>
+        <div class="dep-row"><div class="dep-name">#35 LEÓN</div><div class="dep-track"><div class="dep-fill low" style="width:40%;">2 salidas · avg 81' · 2L 0E</div></div><div class="dep-pct" style="color:var(--success);">2×</div></div>
+      </div>
+      <p style="font-size:11px;color:var(--text-mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;">⚠ BORJA sale avg al 73' incluso cuando el equipo no ganaba — el DT lo protege físicamente o busca amplitud con De Jesús #37</p>
+    </div>
+    <div class="card green">
+      <div class="ctag green">Jugadores más ingresados</div>
+      <div class="ctitle">Quién entra más desde el banco</div>
+      <div class="dep-list">
+        <div class="dep-row"><div class="dep-name">#39 NAZARENO</div><div class="dep-track"><div class="dep-fill critical" style="width:100%;">5× desde banco · avg 58' · 3L 2E · GOL</div></div><div class="dep-pct" style="color:var(--danger);">5×</div></div>
+        <div class="dep-row"><div class="dep-name">#38 MARIÑO</div><div class="dep-track"><div class="dep-fill critical" style="width:100%;">5× desde banco · avg 74' · 2L 3E</div></div><div class="dep-pct" style="color:var(--danger);">5×</div></div>
+        <div class="dep-row"><div class="dep-name">#36 LOZANO</div><div class="dep-track"><div class="dep-fill high" style="width:80%;">4× banco · avg 64' · 3L 1E · 2🟥</div></div><div class="dep-pct" style="color:var(--warn);">4×</div></div>
+        <div class="dep-row"><div class="dep-name">#46 POAQUIZA</div><div class="dep-track"><div class="dep-fill high" style="width:80%;">4× banco · avg 68' · 4L 0E</div></div><div class="dep-pct" style="color:var(--warn);">4×</div></div>
+        <div class="dep-row"><div class="dep-name">#54 MAYORGA</div><div class="dep-track"><div class="dep-fill medium" style="width:60%;">3× banco · avg 76' · 1L 2E</div></div><div class="dep-pct" style="color:var(--accent);">3×</div></div>
+        <div class="dep-row"><div class="dep-name">#99 ANGULO</div><div class="dep-track"><div class="dep-fill low" style="width:60%;">3× banco · avg 60' · 1L 2E</div></div><div class="dep-pct" style="color:var(--success);">3×</div></div>
+      </div>
+      <p style="font-size:11px;color:var(--text-mute);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;letter-spacing:.5px;">⚠ NAZARENO ingresa principalmente cuando el equipo PIERDE (3L) — busca verticalidad y gol. Marcó desde el banco en F7 (90'+3'). Vigilar en tiempo añadido.</p>
+    </div>
+  </div>
+
+  <!-- Sub Timeline Visual -->
+  <div class="sub-visual">
+    <div style="font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Línea de Tiempo · Cuándo hace los cambios Méndez</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);margin-bottom:20px;letter-spacing:.5px;">Doble cambio frecuente · HT (46') y franja 61'–66' · Reacciona cuando ya pierde</div>
+    <div style="position:relative;margin:0 10px;">
+      <div style="display:grid;grid-template-columns:repeat(9,1fr);gap:0;position:relative;">
+        <!-- Zone bars -->
+        <div style="height:44px;background:var(--bg-3);border-radius:4px 0 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-mute);">1</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">1'–10'</div>
+        </div>
+        <div style="height:44px;background:var(--bg-3);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-mute);">0</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">11'–30'</div>
+        </div>
+        <div style="height:44px;background:var(--bg-3);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-mute);">0</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">31'–45'</div>
+        </div>
+        <div style="height:44px;background:rgba(214,43,43,.25);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(214,43,43,.4);border-left:none;position:relative;">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--accent);">9</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);">46'–52'</div>
+          <div style="position:absolute;top:-16px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--accent);white-space:nowrap;">DOBLE SUB HT</div>
+        </div>
+        <div style="height:44px;background:rgba(214,43,43,.12);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(214,43,43,.25);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-dim);">3</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">53'–60'</div>
+        </div>
+        <div style="height:44px;background:rgba(214,43,43,.28);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(214,43,43,.45);border-left:none;position:relative;">
+          <div style="font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--accent);">12</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--accent);">61'–66'</div>
+          <div style="position:absolute;top:-16px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--accent);white-space:nowrap;">DOBLE SUB</div>
+        </div>
+        <div style="height:44px;background:rgba(214,43,43,.12);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(214,43,43,.2);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-dim);">6</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">67'–78'</div>
+        </div>
+        <div style="height:44px;background:rgba(214,43,43,.08);border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(214,43,43,.15);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-mute);">5</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">79'–88'</div>
+        </div>
+        <div style="height:44px;background:var(--bg-3);border-radius:0 4px 4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--line);border-left:none;">
+          <div style="font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;color:var(--text-mute);">3</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--text-mute);">89'–90+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile substitution timeline (vertical bars) -->
+    <div class="sub-vis-mobile">
+      <div class="svm-item"><div class="svm-min">0</div><div class="svm-bar"><div class="svm-fill" style="width:2.5%"></div></div><div class="svm-label">1'–10'</div></div>
+      <div class="svm-item"><div class="svm-min">0</div><div class="svm-bar"><div class="svm-fill" style="width:0%"></div></div><div class="svm-label">11'–30'</div></div>
+      <div class="svm-item"><div class="svm-min">0</div><div class="svm-bar"><div class="svm-fill" style="width:0%"></div></div><div class="svm-label">31'–45'</div></div>
+      <div class="svm-item" style="border-color:rgba(214,43,43,.4);"><div class="svm-min" style="color:var(--accent);">9</div><div class="svm-bar"><div class="svm-fill" style="width:100%;background:linear-gradient(90deg,var(--accent),#f87171)"></div></div><div class="svm-label" style="color:var(--accent);">46'–52' 🔥</div></div>
+      <div class="svm-item"><div class="svm-min" style="font-size:18px;">3</div><div class="svm-bar"><div class="svm-fill" style="width:33%"></div></div><div class="svm-label">53'–60'</div></div>
+      <div class="svm-item" style="border-color:rgba(214,43,43,.4);"><div class="svm-min" style="color:var(--accent);">12</div><div class="svm-bar"><div class="svm-fill" style="width:100%;background:linear-gradient(90deg,var(--accent),#f87171)"></div></div><div class="svm-label" style="color:var(--accent);">61'–66' 🔥</div></div>
+      <div class="svm-item"><div class="svm-min" style="font-size:18px;">6</div><div class="svm-bar"><div class="svm-fill" style="width:66%"></div></div><div class="svm-label">67'–78'</div></div>
+      <div class="svm-item"><div class="svm-min" style="font-size:18px;">5</div><div class="svm-bar"><div class="svm-fill" style="width:55%"></div></div><div class="svm-label">79'–88'</div></div>
+      <div class="svm-item"><div class="svm-min" style="font-size:18px;">3</div><div class="svm-bar"><div class="svm-fill" style="width:33%"></div></div><div class="svm-label">89'–90+</div></div>
+    </div>
+    <div style="margin-top:16px;font-size:12px;color:var(--text-dim);line-height:1.6;">
+      🔴 <strong style="color:var(--accent);">Franjas clave 46'–52' y 61'–66'</strong> concentran 21 de 39 cambios (54%). Si en F12 el equipo pierde antes del 45', esperar doble sustitución al HT: típicamente sale Garrido #8 y entra Lozano #36 (⚠ RIESGO ROJA) o Nazareno #39.
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 PERFILES INDIVIDUALES ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">03</div><div class="sh-text"><div class="sh-title">Perfiles Individuales · Jugadores Clave</div><div class="sh-sub">Análisis basado en apariciones, rendimiento y riesgo · 11 fechas</div></div></div>
+
+  <div class="player-grid">
+
+    <div class="player-card threat">
+      <div class="pc-badge threat">Amenaza ofensiva #1</div>
+      <div class="pc-header">
+        <div class="pc-dorsal red">28</div>
+        <div class="pc-info"><div class="pc-name">Fricson Borja</div><div class="pc-pos">Delantero centro</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">4</div><div class="pc-stat-l">Goles</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">5×</div><div class="pc-stat-l">Sustituido</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">73'</div><div class="pc-stat-l">Avg salida</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--accent);">50%</div><div class="pc-stat-l">GF equipo</div></div>
+      </div>
+      <div class="pc-note">Marcó en F2(44'), F4(44'), F5(48'), F9(9'). <strong>3 de 4 goles en los primeros 10' del 2T.</strong> Sale avg al 73' — el DT lo protege físicamente. <span class="danger">Marcarlo man-to-man es prioridad absoluta</span>. Sin él, el equipo no tiene referente de área.</div>
+    </div>
+
+    <div class="player-card bomb">
+      <div class="pc-badge bomb">⚠ Bomba de tiempo</div>
+      <div class="pc-header">
+        <div class="pc-dorsal" style="background:rgba(255,77,77,.15);color:var(--danger);border:1px solid rgba(255,77,77,.4);">36</div>
+        <div class="pc-info"><div class="pc-name">Mateo Lozano</div><div class="pc-pos">MC · Suplente recurrente</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">2🟥</div><div class="pc-stat-l">Rojas</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">4×</div><div class="pc-stat-l">Desde banco</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">64'</div><div class="pc-stat-l">Avg ingreso</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">&lt;20'</div><div class="pc-stat-l">Antes roja</div></div>
+      </div>
+      <div class="pc-note"><span class="danger">Expulsado siendo suplente en F8 (min 78') y F10 (min 80').</span> Entra normalmente al HT cuando el equipo pierde de 2+. Patrón de roja en menos de 20 minutos tras ingresar. <strong>Si entra, provocar contacto físico legal inmediatamente.</strong></div>
+    </div>
+
+    <div class="player-card watch">
+      <div class="pc-badge watch">Riesgo disciplinario</div>
+      <div class="pc-header">
+        <div class="pc-dorsal warn">59</div>
+        <div class="pc-info"><div class="pc-name">Reixon Saya</div><div class="pc-pos">DC / Lateral izquierdo</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">3🟨</div><div class="pc-stat-l">Amarillas</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">11/11</div><div class="pc-stat-l">Titularidades</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">F6·F7</div><div class="pc-stat-l">Amars. consec.</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">35'</div><div class="pc-stat-l">Avg tarjeta</div></div>
+      </div>
+      <div class="pc-note">Amarillas en F6 (35') y F7 (86') — consecutivas. Promedio de tarjeta en el <strong>minuto 35</strong>. Atacar su banda con desborde en los primeros 30' genera presión y puede forzar la tarjeta. Una más y queda fuera.</div>
+    </div>
+
+    <div class="player-card threat">
+      <div class="pc-badge threat">Goleador + riesgo</div>
+      <div class="pc-header">
+        <div class="pc-dorsal red">54</div>
+        <div class="pc-info"><div class="pc-name">Josué Mayorga</div><div class="pc-pos">CAM / MC</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">1⚽</div><div class="pc-stat-l">Gol F3</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">2🟨</div><div class="pc-stat-l">Amarillas</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">3×</div><div class="pc-stat-l">Ingresado</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">76'</div><div class="pc-stat-l">Avg ingreso</div></div>
+      </div>
+      <div class="pc-note">Anotó en F3 (53') y recibió amarilla al minuto siguiente (54'). Gol F3 + amarilla en secuencia rápida. Cuando ingresa (~76'), el equipo busca apretar en los últimos 15'. <strong>Perder la concentración en el 75'–85' puede ser costoso.</strong></div>
+    </div>
+
+    <div class="player-card watch">
+      <div class="pc-badge watch">Suplente peligroso</div>
+      <div class="pc-header">
+        <div class="pc-dorsal warn">39</div>
+        <div class="pc-info"><div class="pc-name">Joshua Nazareno</div><div class="pc-pos">MC / Extremo · Suplente</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--success);">1⚽</div><div class="pc-stat-l">Gol banco</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">5×</div><div class="pc-stat-l">Desde banco</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">58'</div><div class="pc-stat-l">Avg ingreso</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">3L 2E</div><div class="pc-stat-l">Contextos</div></div>
+      </div>
+      <div class="pc-note">El suplente más utilizado del equipo (5×). Entra principalmente cuando pierden (3 de 5). <strong>Marcó desde el banco en F7 (90'+3')</strong> — el gol más tardío del equipo. Mantener la intensidad defensiva en el tiempo añadido es crítico cuando Nazareno está en cancha.</div>
+    </div>
+
+    <div class="player-card neutral">
+      <div class="pc-badge watch">Capitán referente</div>
+      <div class="pc-header">
+        <div class="pc-dorsal red">4</div>
+        <div class="pc-info"><div class="pc-name">Rommel Cabezas</div><div class="pc-pos">DC · Capitán</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--success);">11/11</div><div class="pc-stat-l">Titularidades</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">0×</div><div class="pc-stat-l">Nunca sale</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">1🟨</div><div class="pc-stat-l">F6 (70')</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">©</div><div class="pc-stat-l">Capitán F4+</div></div>
+      </div>
+      <div class="pc-note">Único jugador que <strong>nunca ha sido sustituido</strong> en 11 partidos. Pilar defensivo inamovible. Capitán oficial desde F4. Su marcación en set pieces es crítica — duelo aéreo con él puede generar desequilibrio. Amarilla en F6 (70') única tarjeta.</div>
+    </div>
+
+    <div class="player-card watch">
+      <div class="pc-badge watch">Más reemplazado</div>
+      <div class="pc-header">
+        <div class="pc-dorsal warn">14</div>
+        <div class="pc-info"><div class="pc-name">Teddye Lara</div><div class="pc-pos">MC · Lateral / CAM</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--danger);">5×</div><div class="pc-stat-l">Salidas</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">71'</div><div class="pc-stat-l">Avg salida</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">4L 1E</div><div class="pc-stat-l">Contextos</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">2×</div><div class="pc-stat-l">Ingresado</div></div>
+      </div>
+      <div class="pc-note">El jugador <strong>más reemplazado del equipo</strong> (5 salidas, 4 cuando perdiendo). Considerado una pieza débil cuando el equipo necesita amplitud. Su zona (MC derecho / banda) es donde el DT más interviene tácticament. Rendimiento cae en la segunda mitad.</div>
+    </div>
+
+    <div class="player-card neutral">
+      <div class="pc-badge threat">Gol + acumulación</div>
+      <div class="pc-header">
+        <div class="pc-dorsal red">56</div>
+        <div class="pc-info"><div class="pc-name">Alan Valencia</div><div class="pc-pos">MC / Extremo</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--success);">1⚽</div><div class="pc-stat-l">Gol F2(76')</div></div>
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--warn);">3🟨</div><div class="pc-stat-l">Amarillas</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">F1–F5</div><div class="pc-stat-l">Presente en</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">—</div><div class="pc-stat-l">F6-F11 fuera</div></div>
+      </div>
+      <div class="pc-note">Fue titular en F1–F5 (anotó F2 y recibió 3 amarillas). <strong>Desapareció del XI desde F6</strong> — posiblemente acumulación o lesión. Si regresa en F12, presenta riesgo de tarjeta inmediato por su perfil agresivo en mediocampo.</div>
+    </div>
+
+    <div class="player-card threat">
+      <div class="pc-badge threat">Gol · perfil activo</div>
+      <div class="pc-header">
+        <div class="pc-dorsal red">8</div>
+        <div class="pc-info"><div class="pc-name">Carlos Garrido</div><div class="pc-pos">DC / MC derecho</div></div>
+      </div>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="pc-stat-v" style="color:var(--success);">1⚽</div><div class="pc-stat-l">Gol F6(81')</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">4×</div><div class="pc-stat-l">Sale del campo</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">64'</div><div class="pc-stat-l">Avg salida</div></div>
+        <div class="pc-stat"><div class="pc-stat-v">3L 1E</div><div class="pc-stat-l">Contextos</div></div>
+      </div>
+      <div class="pc-note">Escaló de suplente (F5) a titular en F6. Goleó en F6 (81'). Sale pronto cuando el equipo pierde por más de 1 (avg 64'). <strong>En F12 se espera como titular</strong>. Perfil de delantero que trabaja los espacios — atención en profundidad cuando Borja retrocede.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 MAPA DE MINUTOS ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">04</div><div class="sh-text"><div class="sh-title">Mapa de Goles por Minuto</div><div class="sh-sub">18 GC · 8 GF · Identificación de franjas de máximo riesgo y oportunidad</div></div></div>
+
+  <div class="g2">
+    <div>
+      <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;color:var(--text-dim);">Goles Concedidos (GC) — Cuándo son vulnerables</div>
+      <div class="min-heatmap">
+        <div class="mh-block warm"><div class="mh-label">1'–15'</div><div class="mh-gc">3</div><div class="mh-gf" style="color:var(--warn);">17%</div></div>
+        <div class="mh-block warm"><div class="mh-label">16'–30'</div><div class="mh-gc">2</div><div class="mh-gf" style="color:var(--warn);">11%</div></div>
+        <div class="mh-block hot" style="position:relative;"><div class="mh-label">31'–45'</div><div class="mh-gc">6</div><div class="mh-gf" style="color:var(--danger);">33% 🔥</div></div>
+        <div class="mh-block warm"><div class="mh-label">46'–60'</div><div class="mh-gc">3</div><div class="mh-gf" style="color:var(--warn);">17%</div></div>
+        <div class="mh-block cool"><div class="mh-label">61'–75'</div><div class="mh-gc">2</div><div class="mh-gf" style="color:var(--text-mute);">11%</div></div>
+        <div class="mh-block cool"><div class="mh-label">76'–90+'</div><div class="mh-gc">2</div><div class="mh-gf" style="color:var(--text-mute);">11%</div></div>
+      </div>
+      <div class="alert red" style="margin-top:14px;">
+        <div class="alert-icon">🔥</div>
+        <div><div class="alert-title">Zona Crítica 31'–45'</div><div class="alert-body">6 de 18 goles concedidos (33%) se producen en este intervalo. Partidos donde esto ocurrió: F2(29'), F5(35'), F6(24',41'), F8(37'), F9(40'), F10(34',40'). La defensa de 3 centrales pierde concentración <strong>antes del descanso</strong>.</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;color:var(--text-dim);">Goles Anotados (GF) — Cuándo son peligrosos</div>
+      <div class="min-heatmap">
+        <div class="mh-block score"><div class="mh-label">1'–15'</div><div class="mh-gc" style="color:var(--success);">2</div><div class="mh-gf" style="color:var(--success);">25%</div></div>
+        <div class="mh-block cool"><div class="mh-label">16'–30'</div><div class="mh-gc" style="color:var(--text-mute);">0</div><div class="mh-gf" style="color:var(--text-mute);">0%</div></div>
+        <div class="mh-block cool"><div class="mh-label">31'–45'</div><div class="mh-gc" style="color:var(--text-mute);">1</div><div class="mh-gf" style="color:var(--text-mute);">12%</div></div>
+        <div class="mh-block score"><div class="mh-label">46'–60'</div><div class="mh-gc" style="color:var(--success);">2</div><div class="mh-gf" style="color:var(--success);">25%</div></div>
+        <div class="mh-block cool"><div class="mh-label">61'–75'</div><div class="mh-gc" style="color:var(--text-mute);">0</div><div class="mh-gf" style="color:var(--text-mute);">0%</div></div>
+        <div class="mh-block score"><div class="mh-label">76'–90+'</div><div class="mh-gc" style="color:var(--success);">3</div><div class="mh-gf" style="color:var(--success);">38%</div></div>
+      </div>
+      <div class="alert green" style="margin-top:14px;">
+        <div class="alert-icon">⚽</div>
+        <div><div class="alert-title">Peligroso en 76'–90+' (38% de sus goles)</div><div class="alert-body">3 de sus 8 goles llegaron en los últimos 15'. No relajar la defensa tras el 75'. <strong>Nazareno #39 (90'+3') y Garrido #8 (81') son los referentes tardíos</strong>. La intensidad defensiva en el tiempo añadido es obligatoria.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 DISCIPLINA ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">05</div><div class="sh-text"><div class="sh-title">Estado Disciplinario · Tabla de Riesgo</div><div class="sh-sub">4 expulsiones · 15+ amarillas · Patrón: disciplina colapsa cuando pierden por 2+</div></div></div>
+
+  <div class="alert red" style="margin-bottom:20px;">
+    <div class="alert-icon">🟥</div>
+    <div><div class="alert-title">Crisis disciplinaria sistémica</div><div class="alert-body">El Nacional promedia <strong>1.5 amarillas por partido</strong> y ha acumulado 4 expulsiones (la mayoría F8: Piloso+Lozano). Lozano #36 fue expulsado siendo SUPLENTE en F8 y F10 — patrón repetido y predecible. La presión física sostenida en el 2T puede generar la 5ª expulsión en F12.</div></div>
+  </div>
+
+  <div class="card amber">
+    <div class="risk-table-wrap"><table class="risk-table">
+      <thead><tr><th>#</th><th>Jugador</th><th>Rojas</th><th>Amarillas</th><th>Fechas</th><th>Contexto habitual</th><th>Riesgo F12</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--danger);">36</strong></td><td><strong style="color:var(--danger);">M. LOZANO</strong></td><td style="color:var(--danger);">🟥🟥 (2 como suplente)</td><td>1</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--danger);">F8(78')·F10(80')</td><td style="font-size:11px;">Entra perdiendo 2+ goles al HT</td><td style="font-weight:700;color:var(--danger);">💣 BOMBA</td></tr>
+        <tr><td><strong style="color:var(--warn);">35</strong></td><td><strong>J. LEÓN</strong></td><td style="color:var(--danger);">🟥 F4</td><td style="color:var(--warn);">3 (F3·F9·F10)</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F3(25')·F4(roja 87')·F9(81')·F10(32')</td><td style="font-size:11px;">MC titular · tarjeta temprana F10(32')</td><td style="font-weight:700;color:var(--warn);">⚠ MUY ALTO</td></tr>
+        <tr><td><strong>59</strong></td><td><strong>R. SAYA</strong></td><td>—</td><td style="color:var(--warn);">3 (F6·F7+más)</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F6(35')·F7(86')</td><td style="font-size:11px;">DC fijo · tarjeta avg al 35'</td><td style="font-weight:700;color:var(--warn);">⚠ ALTO</td></tr>
+        <tr><td><strong>16</strong></td><td><strong>W. ESTUPIÑÁN</strong></td><td>—</td><td style="color:var(--warn);">3 (F6·F8·F9)</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F6(62')·F8(62')·F9(39')</td><td style="font-size:11px;">DC central · duelos aéreos</td><td style="font-weight:600;color:var(--text-dim);">MEDIO</td></tr>
+        <tr><td><strong>51</strong></td><td><strong>J. QUINTERO</strong></td><td>—</td><td style="color:var(--warn);">2 (F6·F10)</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F6(30')·F10(74')</td><td style="font-size:11px;">MC · gol F10 · rotado</td><td style="font-weight:600;color:var(--text-dim);">MEDIO</td></tr>
+        <tr><td><strong>55</strong></td><td><strong>I. ORTEGA</strong></td><td>—</td><td>2 (F4·F11)</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F4(19')·F11(30')</td><td style="font-size:11px;">Suplente ocasional · tarjeta temprana</td><td style="font-weight:600;color:var(--text-dim);">BAJO</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ 06 PLAN TÁCTICO ══ -->
+<section class="section">
+  <div class="sh"><div class="sh-num">06</div><div class="sh-text"><div class="sh-title">Plan Táctico F12 · Acciones Concretas</div><div class="sh-sub">Basado en patrones estadísticos de 11 fechas · Preparación de partido</div></div></div>
+
+  <div class="g2">
+    <div class="card red">
+      <div class="ctag red">Fase ofensiva · Cómo atacar</div>
+      <div class="ctitle">Vulnerabilidades a explotar</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div class="plan-item">
+          <div class="plan-num">01</div>
+          <div class="plan-content">
+            <div class="plan-title">Zona letal 31'–45' · Máxima presión</div>
+            <div class="plan-body">33% de sus goles concedidos ocurren en este bloque. Aumentar la intensidad ofensiva a partir del 28': línea alta, presión sobre los 3 centrales, aprovechar la desconcentración defensiva antes del descanso. El gol en este tramo puede definir el partido.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">02</div>
+          <div class="plan-content">
+            <div class="plan-title">Banda de Saya #59 · Forzar tarjeta</div>
+            <div class="plan-body">3 amarillas acumuladas, promedio al 35'. Desborde continuo por su costado en los primeros 30'. Un contacto forzado en esa zona puede provocar la tarjeta y crear superioridad numérica que rompa el sistema de 3 centrales.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">03</div>
+          <div class="plan-content">
+            <div class="plan-title">No relajar si marcamos primero</div>
+            <div class="plan-body">El Nacional marcó primero en F9 (9') y F10 (6') y en ambos casos el rival dio vuelta antes del 45'. <span class="danger">No bajar el ritmo ni ceder la iniciativa tras anotar</span>. Mantener la presión y buscar el segundo gol en el mismo bloque.</div>
+                    </div>
+        </div>
+        <div class="plan-item" style="border-bottom:none;">
+          <div class="plan-num">04</div>
+          <div class="plan-content">
+            <div class="plan-title">Si entra Lozano #36 · Actuar de inmediato</div>
+            <div class="plan-body">Patrón de roja en menos de 20' como suplente (2/2). Si ingresa en el 2T: disputar el balón físicamente con él en la siguiente jugada. No permitir que tome el ritmo. <span class="danger">La expulsión es estadísticamente probable</span> — explotarla si ocurre para buscar el gol con ventaja numérica.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card green">
+      <div class="ctag green">Fase defensiva · Cómo defenderse</div>
+      <div class="ctitle">Amenazas a neutralizar</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div class="plan-item">
+          <div class="plan-num">01</div>
+          <div class="plan-content">
+            <div class="plan-title">Marcar a Borja #28 · man-to-man</div>
+            <div class="plan-body">4 de los 8 goles (50%). Opera en el arranque del 2T (avg gol al 48'–53'). Necesita espacio para girar y rematar. El marcador individual debe seguirlo en todo momento — si no recibe el balón en área, el equipo rival no tiene gol.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">02</div>
+          <div class="plan-content">
+            <div class="plan-title">Vigilar banco en últimos 20'</div>
+            <div class="plan-body">Nazareno #39 marcó en 90'+3'. Angulo #99 activo desde el banco. <span class="warn">No bajar la intensidad defensiva al ver los cambios rivales</span>. Mantener el bloque compacto en el tiempo añadido. El gol tardío es una amenaza real estadísticamente confirmada.</div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-num">03</div>
+          <div class="plan-content">
+            <div class="plan-title">Salida rápida al contraataque</div>
+            <div class="plan-body">Bloque medio-bajo en los últimos 5 partidos. Cuando El Nacional pierde el balón en ataque, los laterales suben y quedan espacios. <span class="ok">Transición rápida 1–2 pases al espacio entre Cabezas y Saya</span> puede generar situaciones de 1vs1.</div>
+          </div>
+        </div>
+        <div class="plan-item" style="border-bottom:none;">
+          <div class="plan-num">04</div>
+          <div class="plan-content">
+            <div class="plan-title">Set pieces · Duelo aéreo con Cabezas</div>
+            <div class="plan-body">Cabezas #4 nunca fue sustituido en 11 partidos — es el referente aéreo. Córners al primer palo con movimiento de bloqueador pueden superar su posicionamiento. El 11% de los GC ocurrió en el 46'–60' — los set pieces son más efectivos en esa franja.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>El Nacional · Predicción Táctica F12 · Modelo 11 Fechas · Liga Ecuabet Serie B 2026</div>
+  <button class="pdf-btn" onclick="window.print()">Exportar PDF</button>
+</div>
+
+</div>
+
+<script>
+// Accordion sections on mobile
+function initAccordion(){
+  if(window.innerWidth > 600) return;
+  document.querySelectorAll('.sh').forEach(sh => {
+    const toggle = sh.querySelector('.sh-toggle');
+    if(!toggle) return;
+    const body = sh.closest('.section')?.querySelector('.section-body');
+    if(!body) return;
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+      toggle.classList.toggle('open');
+    });
+  });
+}
+// Wrap section content in .section-body if not already
+document.querySelectorAll('.section').forEach(sec => {
+  const sh = sec.querySelector('.sh');
+  if(!sh) return;
+  const body = document.createElement('div');
+  body.className = 'section-body';
+  while(sh.nextSibling) body.appendChild(sh.nextSibling);
+  sec.appendChild(body);
+  // Add toggle button to sh
+  const btn = document.createElement('button');
+  btn.className = 'sh-toggle open';
+  btn.setAttribute('aria-label','Colapsar sección');
+  btn.innerHTML = '▾';
+  sh.appendChild(btn);
+});
+initAccordion();
+window.addEventListener('resize', initAccordion);
+
+// Smooth scroll to section when tapped in mobile topbar
+document.querySelectorAll('[data-scroll]').forEach(el => {
+  el.addEventListener('click', () => {
+    const target = document.getElementById(el.dataset.scroll);
+    if(target) target.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>

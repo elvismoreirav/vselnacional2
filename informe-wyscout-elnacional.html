@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Nacional · Informe Scouting Completo · F12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#070908;--bg-1:#0d1110;--bg-2:#141817;--bg-3:#1b2020;
+  --line:#222924;--text:#eef2ef;--text-dim:#8f9a93;--text-mute:#5a6560;
+  --accent:#D62B2B;--accent-dim:#8B1A1A;--accent-glow:rgba(214,43,43,0.2);
+  --warn:#ffcc00;--danger:#ff4d4d;--success:#22c55e;--cyan:#06b6d4;--purple:#a855f7;
+  --pitch-a:#0c5a26;--pitch-b:#074319;
+  --r-s:4px;--r-m:10px;--r-l:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg-0);color:var(--text);font-family:'Manrope',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+body{background:radial-gradient(ellipse at top left,rgba(214,43,43,0.05),transparent 50%),radial-gradient(ellipse at bottom right,rgba(150,20,20,0.03),transparent 50%),var(--bg-0);background-attachment:fixed;}
+::selection{background:var(--accent);color:#fff;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(7,9,8,0.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1440px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-shield{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6B0F0F);display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,0.4);}
+.brand-text{display:flex;flex-direction:column;line-height:1;}
+.brand-club{font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;letter-spacing:.5px;}
+.brand-sub{font-size:10px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+.nav{display:flex;gap:3px;background:var(--bg-1);padding:4px;border-radius:999px;border:1px solid var(--line);overflow-x:auto;flex:1;justify-content:center;}
+.nav-btn{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;padding:7px 14px;border-radius:999px;cursor:pointer;border:none;background:transparent;color:var(--text-mute);transition:all .2s;text-transform:uppercase;white-space:nowrap;}
+.nav-btn:hover{color:var(--text);}
+.nav-btn.active{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 0 0 1px var(--accent),0 4px 14px var(--accent-glow);}
+.coach-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:.8px;white-space:nowrap;}
+.coach-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:pulse 2s infinite;margin-right:5px;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pdf-btn{font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap;}
+.pdf-btn:hover{background:var(--accent);color:#fff;}
+
+/* LAYOUT */
+.container{max-width:1440px;margin:0 auto;padding:28px 24px 60px;}
+.view{display:none;animation:fadeIn .3s ease;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{padding:40px 0 32px;border-bottom:1px solid var(--line);margin-bottom:36px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:14px;}
+.hero-eyebrow::before{content:'';width:18px;height:1px;background:var(--accent);}
+.hero-title{font-family:'Oswald',sans-serif;font-size:clamp(38px,6vw,72px);font-weight:700;line-height:.95;letter-spacing:-1px;margin-bottom:14px;text-transform:uppercase;}
+.hero-title span{-webkit-text-stroke:1px var(--accent);color:transparent;}
+.hero-desc{max-width:680px;color:var(--text-dim);font-size:14px;line-height:1.65;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:40px;}
+.kpi{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 18px 16px;position:relative;overflow:hidden;transition:all .2s;}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.7;}
+.kpi:hover{border-color:var(--accent-dim);transform:translateY(-1px);}
+.kpi-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:1.5px;color:var(--text-mute);text-transform:uppercase;margin-bottom:10px;}
+.kpi-value{font-family:'Oswald',sans-serif;font-size:34px;font-weight:600;line-height:1;letter-spacing:-.5px;}
+.kpi-value small{font-size:13px;color:var(--text-mute);font-weight:400;margin-left:3px;letter-spacing:0;}
+.kpi-trend{margin-top:8px;font-size:10.5px;color:var(--text-dim);}
+.kpi.red .kpi-value{color:var(--danger);}
+.kpi.amber .kpi-value{color:var(--warn);}
+.kpi.success .kpi-value{color:var(--success);}
+
+/* SECTION */
+.section{margin-bottom:44px;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.section-title{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.section-title span{color:var(--text-mute);font-weight:400;margin-left:8px;font-size:12px;letter-spacing:2px;}
+.section-meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* GRID LAYOUTS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.panel{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);padding:20px;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.panel-title{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;}
+.panel-meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:1px;}
+
+/* MATCH CARDS */
+.matches-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.match-card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);padding:18px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.match-card:hover{border-color:var(--accent-dim);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35);}
+.match-card::after{content:'→';position:absolute;top:16px;right:18px;font-size:18px;color:var(--text-mute);transition:all .2s;}
+.match-card:hover::after{color:var(--accent);transform:translateX(3px);}
+.mc-tag{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;letter-spacing:1.5px;padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;text-transform:uppercase;margin-bottom:10px;}
+.mc-rival{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;line-height:1.1;margin-bottom:3px;}
+.mc-formation{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:1.5px;margin-bottom:14px;}
+.mc-result{font-family:'Oswald',sans-serif;font-weight:700;font-size:11px;padding:3px 8px;border-radius:3px;margin-left:auto;}
+.mc-result.win{background:rgba(0,200,80,.15);color:#00c850;}
+.mc-result.draw{background:rgba(255,204,0,.12);color:var(--warn);}
+.mc-result.loss{background:rgba(255,77,77,.12);color:var(--danger);}
+.mini-pitch{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(180deg,var(--pitch-a),var(--pitch-b));border-radius:6px;overflow:hidden;margin-bottom:14px;}
+.mini-player{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--accent);font-family:'Oswald',sans-serif;font-weight:700;font-size:9px;display:grid;place-items:center;transform:translate(-50%,-50%);border:2px solid var(--accent);box-shadow:0 2px 4px rgba(0,0,0,.4);}
+.mini-player.captain::before{content:'C';position:absolute;top:-5px;left:-5px;width:10px;height:10px;background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;font-size:6px;display:grid;place-items:center;line-height:1;}
+.mc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px;border-top:1px solid var(--line);}
+.mcs-val{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;color:var(--text);line-height:1;text-align:center;}
+.mcs-val.acc{color:var(--accent);}
+.mcs-val.warn{color:var(--warn);}
+.mcs-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:.8px;text-transform:uppercase;margin-top:3px;text-align:center;}
+
+/* HEATMAP */
+.ht{width:100%;border-collapse:collapse;font-size:11.5px;}
+.ht th{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:9px;letter-spacing:.8px;color:var(--text-mute);text-transform:uppercase;padding:8px 4px;text-align:center;border-bottom:1px solid var(--line);}
+.ht th:first-child{text-align:left;}
+.ht td{padding:5px 3px;text-align:center;vertical-align:middle;}
+.ht td:first-child{text-align:left;padding-left:0;}
+.ht tr{border-bottom:1px solid rgba(34,41,36,.45);}
+.ht tr:hover{background:rgba(214,43,43,.03);}
+.hm-pl{display:flex;align-items:center;gap:10px;}
+.hm-d{min-width:24px;height:24px;border-radius:4px;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:10.5px;background:var(--bg-3);color:var(--text);}
+.hm-n{font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.3px;}
+.hm-p{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-mute);letter-spacing:.8px;padding:1px 4px;background:var(--bg-2);border-radius:2px;margin-left:4px;}
+.hc{width:30px;height:26px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:9px;color:var(--text);}
+.hc.s{background:var(--accent);color:#fff;}
+.hc.sub{background:rgba(214,43,43,.18);color:var(--accent);border:1px dashed rgba(214,43,43,.5);}
+.hc.nd{background:var(--bg-2);color:var(--text-mute);border:1px dashed var(--line);}
+.hc.none{background:var(--bg-3);color:var(--text-mute);}
+.ht-total{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;}
+.hm-legend{display:flex;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.8px;color:var(--text-dim);text-transform:uppercase;flex-wrap:wrap;}
+.hm-li{display:flex;align-items:center;gap:5px;}
+.hm-lb{width:14px;height:10px;border-radius:2px;}
+.hm-lb.s{background:var(--accent);}
+.hm-lb.sub{background:rgba(214,43,43,.18);border:1px dashed rgba(214,43,43,.5);}
+.hm-lb.nd{background:var(--bg-2);border:1px dashed var(--line);}
+.hm-lb.none{background:var(--bg-3);}
+
+/* BAR LIST */
+.bar-list{display:flex;flex-direction:column;gap:9px;}
+.bar-row{display:grid;grid-template-columns:26px 1fr;align-items:center;gap:10px;}
+.bar-rank{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:.8px;}
+.bar-body{position:relative;}
+.bar-info{display:flex;justify-content:space-between;margin-bottom:4px;}
+.bar-name{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;}
+.bar-min{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;color:var(--accent);}
+.bar-track{height:5px;background:var(--bg-3);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent));border-radius:3px;transition:width .6s ease;}
+
+/* SUBSTITUTION ANALYSIS */
+.sub-matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sub-player-card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);padding:16px;}
+.spc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.spc-dorsal{width:34px;height:34px;border-radius:7px;background:var(--accent);color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;display:grid;place-items:center;flex-shrink:0;}
+.spc-dorsal.gk{background:#1a1a1a;color:var(--warn);border:2px solid var(--warn);}
+.spc-info{flex:1;}
+.spc-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.spc-pos{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:1px;margin-top:2px;}
+.spc-stat{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute);letter-spacing:1px;}
+.spc-body{display:flex;flex-direction:column;gap:5px;}
+.spc-event{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(34,41,36,.4);}
+.spc-event:last-child{border-bottom:none;}
+.spc-min{font-family:'Oswald',sans-serif;font-weight:700;font-size:14px;color:var(--accent);width:36px;}
+.spc-ctx{flex:1;}
+.spc-match{font-size:11px;font-weight:600;text-transform:uppercase;}
+.spc-state{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.8px;padding:2px 5px;border-radius:3px;}
+.spc-state.LOSING{background:rgba(255,77,77,.14);color:var(--danger);}
+.spc-state.TIED{background:rgba(255,204,0,.12);color:var(--warn);}
+.spc-state.WINNING{background:rgba(34,197,94,.12);color:var(--success);}
+
+/* CONTEXT BAR */
+.ctx-bars{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+.ctx-row{display:grid;grid-template-columns:70px 1fr 50px;align-items:center;gap:10px;}
+.ctx-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;}
+.ctx-track{height:20px;background:var(--bg-3);border-radius:4px;overflow:hidden;}
+.ctx-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;color:#000;letter-spacing:.5px;}
+.ctx-fill.losing{background:linear-gradient(90deg,var(--danger),#f87171);}
+.ctx-fill.tied{background:linear-gradient(90deg,var(--warn),#fbbf24);}
+.ctx-fill.winning{background:linear-gradient(90deg,var(--success),#4ade80);}
+.ctx-count{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;text-align:right;}
+
+/* GC MINUTE CHART */
+.gc-chart{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px;}
+.gc-band{background:var(--bg-2);border-radius:6px;padding:12px 8px;text-align:center;position:relative;overflow:hidden;transition:all .2s;}
+.gc-band:hover{transform:translateY(-2px);}
+.gc-band::before{content:'';position:absolute;bottom:0;left:0;right:0;opacity:.2;}
+.gc-band.hot::before{background:linear-gradient(0deg,var(--danger),transparent);height:80%;}
+.gc-band.warm::before{background:linear-gradient(0deg,var(--warn),transparent);height:50%;}
+.gc-band.cool::before{background:linear-gradient(0deg,var(--accent),transparent);height:30%;}
+.gc-band-label{font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--text-dim);margin-bottom:6px;position:relative;}
+.gc-band-val{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;line-height:1;position:relative;}
+.gc-band-val.hot{color:var(--danger);}
+.gc-band-val.warm{color:var(--warn);}
+.gc-band-val.cool{color:var(--text-dim);}
+
+/* INSIGHTS */
+.insight{padding:20px;background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);border-top:3px solid var(--accent);}
+.insight-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px;padding:2px 6px;background:rgba(214,43,43,.08);border-radius:3px;}
+.insight-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;line-height:1.2;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;}
+.insight-body{font-size:12.5px;color:var(--text-dim);line-height:1.6;}
+.insight-body strong{color:var(--accent);font-weight:600;}
+
+/* MATCH DETAIL */
+.match-hero{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-l);padding:24px 28px;margin-bottom:20px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;position:relative;overflow:hidden;}
+.match-hero::before{content:'';position:absolute;top:-40%;right:-8%;width:280px;height:280px;background:radial-gradient(circle,var(--accent-glow),transparent 60%);pointer-events:none;}
+.fix-round{font-family:'Oswald',sans-serif;font-size:70px;font-weight:700;line-height:.85;letter-spacing:-2px;color:transparent;-webkit-text-stroke:1.5px var(--accent);position:relative;z-index:1;}
+.fix-info{position:relative;z-index:1;}
+.fix-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.fix-matchup{display:flex;align-items:center;gap:12px;font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.fix-matchup .vs{font-size:11px;color:var(--accent);letter-spacing:3px;padding:3px 8px;border:1px solid var(--accent);border-radius:3px;}
+.fix-formation{text-align:center;position:relative;z-index:1;}
+.ff-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:2px;margin-bottom:4px;}
+.ff-value{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;color:var(--accent);letter-spacing:2px;line-height:1;}
+.scoreboard{display:flex;align-items:center;gap:14px;line-height:1;}
+.sb-team{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
+.sb-team.mine{color:var(--accent);}
+.sb-score-wrap{display:flex;align-items:center;gap:3px;}
+.sb-score{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;letter-spacing:-1px;min-width:40px;text-align:center;color:#fff;background:var(--accent);border-radius:5px;padding:5px 8px 3px;line-height:1;}
+.sb-score.loss{background:#2a1414;color:var(--danger);}
+.sb-score.draw{background:var(--bg-3);color:var(--text);}
+.sb-sep{color:var(--text-mute);font-family:'Oswald',sans-serif;font-size:22px;font-weight:400;}
+.res-badge{display:inline-flex;align-items:center;gap:5px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;padding:3px 8px;border-radius:3px;text-transform:uppercase;margin-top:8px;}
+.res-badge.win{background:rgba(0,200,80,.13);color:#00c850;border:1px solid rgba(0,200,80,.35);}
+.res-badge.draw{background:rgba(255,204,0,.1);color:var(--warn);border:1px solid rgba(255,204,0,.35);}
+.res-badge.loss{background:rgba(255,77,77,.1);color:var(--danger);border:1px solid rgba(255,77,77,.45);}
+.res-venue{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);letter-spacing:1.5px;margin-left:8px;padding-left:8px;border-left:1px solid var(--line);}
+
+/* DETAIL LAYOUT */
+.detail-grid{display:grid;grid-template-columns:1fr 360px;gap:20px;}
+.pitch-panel{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;}
+.pitch{position:relative;width:100%;aspect-ratio:3/4.2;background:linear-gradient(180deg,var(--pitch-a),var(--pitch-b));border-radius:var(--r-m);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.08),inset 0 0 60px rgba(0,0,0,.35);}
+.pitch::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 8.33%,rgba(255,255,255,.025) 8.33%,rgba(255,255,255,.025) 16.66%);pointer-events:none;}
+.p-line{position:absolute;border-color:rgba(255,255,255,.22);border-style:solid;border-width:0;}
+.p-halfway{top:50%;left:0;right:0;border-top-width:1.5px;}
+.p-circle{top:50%;left:50%;width:22%;aspect-ratio:1;border-width:1.5px;border-radius:50%;transform:translate(-50%,-50%);}
+.p-circle-spot{top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3);transform:translate(-50%,-50%);border:none;}
+.p-box-top{top:0;left:50%;width:58%;height:15%;border-left-width:1.5px;border-right-width:1.5px;border-bottom-width:1.5px;transform:translateX(-50%);}
+.p-area-top{top:0;left:50%;width:26%;height:6%;border-left-width:1.5px;border-right-width:1.5px;border-bottom-width:1.5px;transform:translateX(-50%);}
+.p-corner{position:absolute;width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.15);}
+.p-corner.tl{top:-6px;left:-6px;}.p-corner.tr{top:-6px;right:-6px;}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:5;animation:plFade .5s ease backwards;}
+@keyframes plFade{from{opacity:0;transform:translate(-50%,calc(-50% - 5px))}to{opacity:1;transform:translate(-50%,-50%)}}
+.pl:nth-child(2){animation-delay:.05s}.pl:nth-child(3){animation-delay:.1s}.pl:nth-child(4){animation-delay:.15s}
+.pl:nth-child(5){animation-delay:.2s}.pl:nth-child(6){animation-delay:.25s}.pl:nth-child(7){animation-delay:.3s}
+.pl:nth-child(8){animation-delay:.35s}.pl:nth-child(9){animation-delay:.4s}.pl:nth-child(10){animation-delay:.45s}
+.pl:nth-child(11){animation-delay:.5s}.pl:nth-child(12){animation-delay:.55s}
+.pl-dorsal{width:42px;height:42px;background:#fff;color:var(--accent);border:3px solid var(--accent);border-radius:9px;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;box-shadow:0 0 0 2px rgba(0,0,0,.25),0 5px 12px rgba(0,0,0,.5);position:relative;transition:.15s;}
+.pl:hover .pl-dorsal{transform:scale(1.1);}
+.pl-name{margin-top:5px;background:rgba(0,0,0,.8);color:#fff;font-family:'Oswald',sans-serif;font-size:10px;font-weight:500;letter-spacing:.8px;padding:2px 7px;border-radius:3px;white-space:nowrap;text-transform:uppercase;border:1px solid rgba(255,255,255,.08);}
+.pl-event{position:absolute;top:-7px;right:-16px;background:var(--warn);color:#000;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;padding:2px 4px;border-radius:2px;letter-spacing:.5px;box-shadow:0 2px 5px rgba(0,0,0,.4);white-space:nowrap;}
+.pl-gk .pl-dorsal{background:#1a1a1a;color:var(--warn);border-color:var(--warn);}
+.pl-yellow{position:absolute;bottom:-4px;right:-7px;width:10px;height:14px;background:linear-gradient(180deg,#ffd400,#e6b400);border-radius:2px;box-shadow:0 2px 3px rgba(0,0,0,.4);}
+.pl-captain{position:absolute;top:-5px;left:-9px;width:15px;height:15px;border-radius:50%;background:#fff;color:var(--accent);font-family:'Oswald',sans-serif;font-weight:700;font-size:9px;display:grid;place-items:center;border:2px solid var(--accent);box-shadow:0 2px 4px rgba(0,0,0,.4);}
+
+/* SIDE PANELS */
+.side-col{display:flex;flex-direction:column;gap:16px;}
+.side-panel{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r-m);padding:16px 18px;}
+.sp-head{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);}
+.sp-icon{width:24px;height:24px;border-radius:5px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;flex-shrink:0;}
+.sp-title{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;flex:1;}
+.sp-count{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:.8px;}
+.xi-list{display:flex;flex-direction:column;gap:2px;}
+.xi-row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(34,41,36,.4);}
+.xi-row:last-child{border-bottom:none;}
+.xi-dorsal{font-family:'Oswald',sans-serif;font-weight:600;font-size:11px;color:var(--text);background:var(--bg-3);border-radius:3px;padding:2px 0;text-align:center;}
+.xi-dorsal.gk{background:var(--warn);color:#000;}
+.xi-name{font-size:11.5px;font-weight:600;letter-spacing:.2px;text-transform:uppercase;}
+.xi-meta{display:flex;align-items:center;gap:5px;}
+.xi-pos{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-mute);letter-spacing:.8px;}
+.xi-yellow{display:inline-block;width:7px;height:11px;background:linear-gradient(180deg,#ffd400,#e6b400);border-radius:1.5px;box-shadow:0 1px 2px rgba(0,0,0,.3);vertical-align:middle;}
+.xi-captain{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:var(--accent);color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:8.5px;}
+.timeline{position:relative;padding-left:18px;}
+.timeline::before{content:'';position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:linear-gradient(180deg,var(--line),var(--accent-dim),var(--line));}
+.tl-item{position:relative;padding:6px 0 6px 12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;}
+.tl-item::before{content:'';position:absolute;left:-19px;top:50%;width:11px;height:11px;border-radius:50%;background:var(--bg-1);border:2px solid var(--accent);transform:translateY(-50%);}
+.tl-time{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;color:var(--accent);width:35px;letter-spacing:.5px;}
+.tl-change{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;flex-wrap:wrap;}
+.tl-out{color:var(--danger);}
+.tl-out::before{content:'↓';margin-right:2px;font-weight:700;}
+.tl-in{color:#4ade80;}
+.tl-in::before{content:'↑';margin-right:2px;font-weight:700;}
+.tl-arrow{color:var(--text-mute);font-family:'JetBrains Mono',monospace;font-size:9.5px;}
+.tl-ctx{font-family:'JetBrains Mono',monospace;font-size:9px;padding:1.5px 5px;border-radius:3px;margin-left:4px;}
+.tl-ctx.LOSING{background:rgba(255,77,77,.14);color:var(--danger);}
+.tl-ctx.TIED{background:rgba(255,204,0,.12);color:var(--warn);}
+.tl-ctx.WINNING{background:rgba(34,197,94,.12);color:var(--success);}
+.event-list{display:flex;flex-direction:column;gap:8px;}
+.event-item{display:flex;align-items:center;gap:10px;padding:9px 10px;background:var(--bg-2);border-radius:5px;border-left:3px solid var(--warn);}
+.event-item.yellow{border-left-color:#ffd400;}
+.event-item.red{border-left-color:var(--danger);}
+.event-item.danger{border-left-color:var(--danger);opacity:.7;}
+.ev-time{font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;color:var(--warn);width:34px;}
+.ev-time.danger{color:var(--danger);}
+.ev-time.red{color:var(--danger);}
+.ev-icon{font-size:14px;}
+.ev-text{font-size:11.5px;font-weight:500;}
+.ev-text strong{text-transform:uppercase;letter-spacing:.3px;}
+.event-empty{text-align:center;padding:20px 0;color:var(--text-mute);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;}
+.no-data{background:rgba(214,43,43,.06);border:1px dashed rgba(214,43,43,.3);border-radius:7px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--text-dim);letter-spacing:.8px;text-align:center;text-transform:uppercase;}
+
+/* FORMA STRIP */
+.forma-strip{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg-2);border-radius:var(--r-m);border:1px solid var(--line);margin-bottom:18px;}
+.fd{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:'Oswald',sans-serif;font-size:9px;font-weight:700;}
+.fd.d{background:rgba(255,77,77,.14);color:var(--danger);border:1.5px solid rgba(255,77,77,.4);}
+.fd.e{background:rgba(255,204,0,.15);color:var(--warn);border:1.5px solid rgba(255,204,0,.4);}
+.fd.v{background:rgba(34,197,94,.15);color:var(--success);border:1.5px solid rgba(34,197,94,.4);}
+
+/* RISK TABLE */
+.risk-table{width:100%;border-collapse:collapse;margin-top:12px;}
+.risk-table th{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.8px;color:var(--text-mute);text-transform:uppercase;padding:9px 6px;text-align:left;border-bottom:1px solid var(--line);}
+.risk-table td{padding:9px 6px;font-size:11.5px;border-bottom:1px solid rgba(34,41,36,.4);vertical-align:middle;}
+.risk-table tr:hover{background:rgba(214,43,43,.03);}
+.rd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;}
+.rd.danger{background:var(--danger);box-shadow:0 0 5px var(--danger);}
+.rd.warn{background:var(--warn);box-shadow:0 0 5px var(--warn);}
+.rd.ok{background:var(--success);}
+
+/* FOOTER */
+.footer{margin-top:50px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);letter-spacing:1.5px;text-transform:uppercase;}
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;cursor:pointer;border:1px solid var(--line);background:var(--bg-1);padding:7px 12px;border-radius:999px;margin-bottom:16px;transition:all .2s;}
+.back-btn:hover{color:var(--accent);border-color:var(--accent-dim);}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.kpi-grid{grid-template-columns:repeat(3,1fr);}.detail-grid{grid-template-columns:1fr;}.matches-grid{grid-template-columns:repeat(2,1fr);}.g2,.g3{grid-template-columns:1fr;}.sub-matrix{grid-template-columns:1fr;}}
+@media(max-width:720px){.topbar-inner{flex-wrap:wrap;}.nav{width:100%;overflow-x:auto;}.kpi-grid{grid-template-columns:repeat(2,1fr);}.match-hero{grid-template-columns:1fr;gap:14px;}.matches-grid{grid-template-columns:1fr;}.gc-chart{grid-template-columns:repeat(3,1fr);}}
+
+/* ══════════════════════════════════════════
+   SCOUTING REPORT · MOBILE ENHANCEMENTS
+   Target: 375px–430px
+══════════════════════════════════════════ */
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom));}
+}
+
+/* Bottom tab bar (mobile nav) */
+.mob-tabs{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:500;
+  background:rgba(13,17,16,0.97);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  padding:0;padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.mob-tabs-inner{
+  display:flex;align-items:stretch;
+  max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mob-tabs-inner::-webkit-scrollbar{display:none;}
+.mob-tab{
+  flex:1;min-width:60px;padding:8px 4px;border:none;background:transparent;
+  color:var(--text-mute);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.5px;
+  text-transform:uppercase;transition:color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.mob-tab.active{color:var(--accent);}
+.mob-tab-icon{font-size:18px;line-height:1;}
+.mob-tab-label{font-size:8px;}
+
+/* Mobile topbar above everything */
+.mob-header{
+  display:none;position:sticky;top:0;z-index:400;
+  background:rgba(7,9,8,0.96);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  padding:10px 16px;align-items:center;gap:10px;
+}
+.mob-header-club{
+  display:flex;align-items:center;gap:10px;flex:1;
+}
+.mob-header-shield{
+  width:32px;height:32px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),#6B0F0F);
+  display:grid;place-items:center;font-family:'Oswald',sans-serif;
+  font-weight:700;font-size:11px;color:#fff;flex-shrink:0;
+}
+.mob-header-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.3px;}
+.mob-header-sub{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--text-mute);letter-spacing:1px;text-transform:uppercase;}
+.mob-header-actions{display:flex;gap:8px;align-items:center;}
+.mob-pdf-btn{
+  font-family:'JetBrains Mono',monospace;font-size:9px;
+  letter-spacing:1px;text-transform:uppercase;padding:7px 11px;
+  border-radius:999px;border:1px solid var(--accent);background:transparent;
+  color:var(--accent);cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.mob-pdf-btn:active{background:var(--accent);color:#fff;}
+
+/* Swipeable match cards (horizontal scroll) */
+.matches-scroll{
+  display:none;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  gap:12px;padding:0 0 10px;scrollbar-width:none;
+}
+.matches-scroll::-webkit-scrollbar{display:none;}
+.matches-scroll .match-card{min-width:260px;flex-shrink:0;}
+
+/* Heatmap table → card list on mobile */
+.hm-mobile-list{display:none;flex-direction:column;gap:8px;}
+.hm-mob-card{
+  background:var(--bg-2);border-radius:8px;padding:10px 12px;
+  display:flex;align-items:center;gap:10px;border:1px solid var(--line);
+}
+.hm-mob-dorsal{
+  width:30px;height:30px;border-radius:6px;background:var(--bg-3);
+  display:grid;place-items:center;font-family:'Oswald',sans-serif;
+  font-weight:600;font-size:12px;flex-shrink:0;
+}
+.hm-mob-name{flex:1;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.2px;}
+.hm-mob-dates{display:flex;gap:3px;flex-wrap:wrap;}
+.hm-mob-dot{
+  width:22px;height:22px;border-radius:4px;display:grid;place-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;
+}
+.hm-mob-dot.s{background:var(--accent);color:#fff;}
+.hm-mob-dot.b{background:rgba(214,43,43,.15);color:var(--accent);border:1px dashed rgba(214,43,43,.4);}
+.hm-mob-dot.n{background:var(--bg-3);color:var(--text-mute);}
+.hm-mob-total{font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--accent);min-width:36px;text-align:right;}
+
+/* Bar list compact */
+.bar-list .bar-name{font-size:11px;}
+.bar-list .bar-min{font-size:10px;}
+
+/* Timeline items */
+.tl-change{font-size:11.5px;}
+
+/* Pitch on mobile */
+.pitch{aspect-ratio:3/4.3;}
+.pl-dorsal{width:38px;height:38px;font-size:15px;}
+.pl-name{font-size:9px;margin-top:4px;}
+
+/* Match hero compact */
+.fixture-matchup{font-size:22px !important;gap:8px !important;flex-wrap:wrap;}
+.fixture-round{font-size:56px !important;}
+
+@media(max-width:600px){
+  /* Show mobile UI */
+  .mob-header{display:flex;}
+  .mob-tabs{display:block;}
+  .topbar{display:none;}
+
+  /* Layout */
+  .container{padding:16px 12px 70px;}
+
+  /* Hero */
+  .hero{padding:28px 0 20px;margin-bottom:24px;}
+  .hero-eyebrow{font-size:9px;letter-spacing:1.5px;margin-bottom:12px;}
+  .hero-title{font-size:clamp(36px,10vw,52px);letter-spacing:-1px;margin-bottom:10px;}
+  .hero-desc{font-size:13px;line-height:1.6;}
+
+  /* KPI grid */
+  .kpi-grid{grid-template-columns:1fr 1fr !important;gap:8px !important;}
+  .kpi{padding:14px !important;}
+  .kpi-value{font-size:28px !important;}
+  .kpi-trend{font-size:10px !important;}
+  .kpi-label{font-size:8.5px !important;margin-bottom:8px !important;}
+
+  /* Section headers */
+  .section{margin-bottom:32px;}
+  .section-head{margin-bottom:14px;padding-bottom:10px;flex-wrap:wrap;gap:6px;}
+  .section-title{font-size:17px !important;}
+  .section-meta{font-size:9.5px;}
+
+  /* Match cards — show scroll, hide grid */
+  .matches-grid{display:none;}
+  .matches-scroll{display:flex;}
+  .match-card{padding:14px;}
+  .match-rival{font-size:17px !important;}
+  .match-formation{font-size:10px !important;margin-bottom:10px !important;}
+  .match-tag{font-size:9.5px;}
+  .mc-result{font-size:11px;}
+  .ms-value{font-size:17px !important;}
+  .ms-label{font-size:8.5px !important;}
+
+  /* Heatmap — show mobile list, hide table */
+  .heatmap-table{display:none;}
+  .hm-mobile-list{display:flex;}
+  .hm-legend{flex-wrap:wrap;gap:10px;margin-top:12px;}
+
+  /* Two-col panels → stacked */
+  .two-col{grid-template-columns:1fr !important;gap:12px;}
+  .panel{padding:14px;}
+
+  /* Bar list */
+  .bar-row{gap:8px;}
+  .bar-fill{height:5px !important;}
+  .bar-name{font-size:11px !important;}
+  .bar-min{font-size:10px !important;}
+
+  /* Match detail */
+  .detail-grid{grid-template-columns:1fr !important;gap:12px;}
+  .pitch-panel{padding:14px;}
+  .match-hero{padding:16px !important;gap:12px !important;}
+  .fixture-round{font-size:44px !important;}
+  .ff-value{font-size:32px !important;}
+  .sb-team{font-size:16px !important;}
+  .sb-score{font-size:30px !important;padding:4px 8px !important;}
+  .fixture-matchup{font-size:18px !important;}
+  .scoreboard{gap:10px !important;}
+  .result-venue{display:none;}
+  .match-hero::before{display:none;}
+
+  /* Pitch */
+  .pitch{aspect-ratio:3/4.2 !important;}
+  .pl-dorsal{width:34px !important;height:34px !important;font-size:13px !important;border-width:2px !important;}
+  .pl-name{font-size:8px !important;padding:2px 4px !important;margin-top:3px !important;}
+
+  /* Side panels */
+  .side-col{gap:10px;}
+  .side-panel{padding:12px 14px;}
+  .sp-title{font-size:12px !important;}
+  .xi-dorsal{font-size:11px;}
+  .xi-name{font-size:11.5px;}
+  .tl-time{font-size:14px;}
+
+  /* Insights */
+  .insights{grid-template-columns:1fr !important;gap:10px;}
+  .insight{padding:14px !important;}
+  .insight-title{font-size:15px !important;}
+  .insight-body{font-size:12.5px !important;}
+  .insight-tag{font-size:9px;}
+
+  /* Footer */
+  .footer{flex-direction:column;text-align:center;gap:8px;font-size:9px !important;margin-top:32px !important;}
+  .pdf-btn{width:100%;justify-content:center;padding:14px 20px;font-size:12px;}
+  .back-btn{font-size:10px;padding:7px 12px;}
+}
+
+@media(max-width:380px){
+  .hero-title{font-size:34px;}
+  .pl-dorsal{width:28px !important;height:28px !important;font-size:11px !important;}
+  .pl-name{font-size:7px !important;max-width:52px;overflow:hidden;text-overflow:ellipsis;}
+  .kpi-value{font-size:24px !important;}
+  .ms-value{font-size:15px !important;}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm 6mm;}
+  *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important;}
+  .topbar,.back-btn,.footer{display:none!important;}
+  .view{display:block!important;page-break-before:always;}
+  .view:first-of-type{page-break-before:auto;}
+  .container{padding:0!important;max-width:100%!important;}
+  .kpi-grid{grid-template-columns:repeat(6,1fr)!important;gap:6px!important;}
+  .matches-grid{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;}
+  .match-card{padding:10px!important;}
+  .detail-grid{grid-template-columns:1.1fr 1fr!important;gap:10px!important;}
+  .pitch{aspect-ratio:3/3.4!important;}
+  .pl-dorsal{width:30px;height:30px;font-size:11px;border-width:2px;}
+  .pl-name{font-size:8px;padding:1px 4px;margin-top:3px;}
+  .g2,.g3{grid-template-columns:1fr 1fr!important;gap:10px!important;}
+  .sub-matrix{grid-template-columns:1fr 1fr!important;gap:10px!important;}
+  .gc-chart{grid-template-columns:repeat(6,1fr)!important;}
+  body.printing .view{display:block!important;}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-shield">EN</div>
+      <div class="brand-text">
+        <span class="brand-club">El Nacional</span>
+        <span class="brand-sub">Scouting Rival · 11 Fechas</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="subs">Sustituciones</button>
+      <button class="nav-btn" data-view="match-1">F1</button>
+      <button class="nav-btn" data-view="match-2">F2</button>
+      <button class="nav-btn" data-view="match-3">F3</button>
+      <button class="nav-btn" data-view="match-4">F4</button>
+      <button class="nav-btn" data-view="match-5">F5</button>
+      <button class="nav-btn" data-view="match-6">F6</button>
+      <button class="nav-btn" data-view="match-7">F7</button>
+      <button class="nav-btn" data-view="match-8">F8</button>
+      <button class="nav-btn" data-view="match-9">F9</button>
+      <button class="nav-btn" data-view="match-10">F10</button>
+      <button class="nav-btn" data-view="match-11">F11</button>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div class="coach-tag"><span class="coach-dot"></span>DT: E. MÉNDEZ</div>
+      <button class="pdf-btn" onclick="exportPDF()">↓ PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+<!-- Mobile header -->
+<div class="mob-header" id="mob-header">
+  <div class="mob-header-club">
+    <div class="mob-header-shield">EN</div>
+    <div>
+      <div class="mob-header-title">El Nacional</div>
+      <div class="mob-header-sub">Informe Scouting · Serie B 2026</div>
+    </div>
+  </div>
+  <div class="mob-header-actions">
+    <button class="mob-pdf-btn" onclick="exportPDF()">PDF</button>
+  </div>
+</div>
+
+<!-- Bottom tab bar -->
+<nav class="mob-tabs" role="navigation" aria-label="Navegación">
+  <div class="mob-tabs-inner">
+    <button class="mob-tab active" data-view="dashboard" onclick="setView('dashboard');setActiveTab(this)">
+      <span class="mob-tab-icon">📊</span><span class="mob-tab-label">Dashboard</span>
+    </button>
+    <button class="mob-tab" data-view="match-1" onclick="setView('match-1');setActiveTab(this)">
+      <span class="mob-tab-icon">F1</span><span class="mob-tab-label">Ind.Jr</span>
+    </button>
+    <button class="mob-tab" data-view="match-2" onclick="setView('match-2');setActiveTab(this)">
+      <span class="mob-tab-icon">F2</span><span class="mob-tab-label">LDU</span>
+    </button>
+    <button class="mob-tab" data-view="match-3" onclick="setView('match-3');setActiveTab(this)">
+      <span class="mob-tab-icon">F3</span><span class="mob-tab-label">CuencaJ</span>
+    </button>
+    <button class="mob-tab" data-view="match-4" onclick="setView('match-4');setActiveTab(this)">
+      <span class="mob-tab-icon">F4</span><span class="mob-tab-label">S.Dom</span>
+    </button>
+    <button class="mob-tab" data-view="match-5" onclick="setView('match-5');setActiveTab(this)">
+      <span class="mob-tab-icon">F5</span><span class="mob-tab-label">Rojib.</span>
+    </button>
+    <button class="mob-tab" data-view="match-6" onclick="setView('match-6');setActiveTab(this)">
+      <span class="mob-tab-icon">F6</span><span class="mob-tab-label">Cumbayá</span>
+    </button>
+    <button class="mob-tab" data-view="match-7" onclick="setView('match-7');setActiveTab(this)">
+      <span class="mob-tab-icon">F7</span><span class="mob-tab-label">Vinot.</span>
+    </button>
+    <button class="mob-tab" data-view="match-8" onclick="setView('match-8');setActiveTab(this)">
+      <span class="mob-tab-icon">F8</span><span class="mob-tab-label">Gualac.</span>
+    </button>
+    <button class="mob-tab" data-view="match-9" onclick="setView('match-9');setActiveTab(this)">
+      <span class="mob-tab-icon">F9</span><span class="mob-tab-label">22Jul</span>
+    </button>
+    <button class="mob-tab" data-view="match-10" onclick="setView('match-10');setActiveTab(this)">
+      <span class="mob-tab-icon">F10</span><span class="mob-tab-label">9Oct</span>
+    </button>
+    <button class="mob-tab" data-view="match-11" onclick="setView('match-11');setActiveTab(this)">
+      <span class="mob-tab-icon">F11</span><span class="mob-tab-label">SanAnt</span>
+    </button>
+  </div>
+</nav>
+
+
+<!-- DASHBOARD -->
+<section class="view active" id="view-dashboard">
+  <div class="hero">
+    <div class="hero-eyebrow">Temporada 2026 · Liga Ecuabet Serie B · Informe Scouting Completo</div>
+    <h1 class="hero-title">El <span>Nacional</span></h1>
+    <p class="hero-desc">
+      Análisis estadístico y táctico de las <strong style="color:var(--accent)">11 fechas</strong> completas. DT: <strong style="color:var(--accent)">Edmundo Méndez</strong> · Sistema base <strong style="color:var(--accent)">3-4-1-2</strong> (F2–F11) · Vaca #12 + Cabezas #4 + Estupiñán #16 + Saya #59 como bloque inamovible desde F6. <strong style="color:var(--accent)">4 expulsiones acumuladas · 0 victorias.</strong> Preparación para Fecha 12.
+    </p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi red"><div class="kpi-label">Puntos acumulados</div><div class="kpi-value">3 <small>pts</small></div><div class="kpi-trend">0V · 3E · 8D · 9% efectividad</div></div>
+    <div class="kpi red"><div class="kpi-label">GF : GC</div><div class="kpi-value">8:18</div><div class="kpi-trend">−10 diferencia · 0.73 GF/ptdo</div></div>
+    <div class="kpi amber"><div class="kpi-label">GC en 1ª parte</div><div class="kpi-value">11 <small>/18</small></div><div class="kpi-trend">61% antes del 45' · pico 31–45'</div></div>
+    <div class="kpi red"><div class="kpi-label">Expulsiones</div><div class="kpi-value">4 <small>rojas</small></div><div class="kpi-trend">León F4 · Piloso F8 · Lozano ×2</div></div>
+    <div class="kpi amber"><div class="kpi-label">Cambios (contexto)</div><div class="kpi-value">39 <small>subs</small></div><div class="kpi-trend">22 perdiendo · 17 empatados · 0 ganando</div></div>
+    <div class="kpi amber"><div class="kpi-label">Máx. goleador</div><div class="kpi-value">4 <small>#28</small></div><div class="kpi-trend">Borja · 50% de los goles del equipo</div></div>
+  </div>
+
+  <!-- FORMA + STRIP -->
+  <div class="forma-strip">
+    <span style="font-size:9px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;">Últimas 5</span>
+    <div style="display:flex;gap:3px;">
+      <div class="fd e">E</div><div class="fd d">D</div><div class="fd d">D</div><div class="fd d">D</div><div class="fd d">D</div>
+    </div>
+    <span style="font-size:11px;color:var(--text-dim);margin-left:6px;">F7–F11 · 0V · 1E · 4D · Peor racha del torneo</span>
+  </div>
+
+  <!-- MATCHES GRID -->
+  <section class="section">
+    <div class="section-head"><div class="section-title">Fixture <span>F1–F11</span></div><div class="section-meta">Clic para detalle</div></div>
+    <div class="matches-grid" id="matches-grid"></div>
+
+<!-- Mobile scrollable match cards (generated by JS) -->
+<div class="matches-scroll" id="matches-scroll-mobile"></div>
+
+  </section>
+
+  <!-- 2 COL: HEATMAP + BARS -->
+  <section class="section">
+    <div class="section-head"><div class="section-title">Uso de plantilla <span>Titularidades · F1–F11</span></div><div class="section-meta">11 fechas acumuladas</div></div>
+    <div class="g2">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Heatmap de participación</div><div class="panel-meta">Min jugados por fecha</div></div>
+        <table class="ht" id="heatmap-table"></table>
+        <div class="hm-legend">
+          <div class="hm-li"><span class="hm-lb s"></span>Titular</div>
+          <div class="hm-li"><span class="hm-lb sub"></span>Suplente</div>
+          <div class="hm-li"><span class="hm-lb nd"></span>Sin dato F2</div>
+          <div class="hm-li"><span class="hm-lb none"></span>No conv.</div>
+          <div class="hm-li"><span>⚽</span>Gol</div>
+          <div class="hm-li"><span class="xi-yellow"></span>Amarilla</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Top minutos jugados</div><div class="panel-meta">Acumulado 11 fechas</div></div>
+        <div class="bar-list" id="bar-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GC BY MINUTE -->
+  <section class="section">
+    <div class="section-head"><div class="section-title">Goles concedidos <span>Por banda de minutos</span></div><div class="section-meta">18 GC totales · Datos clave para F12</div></div>
+    <div class="g2">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Distribución por minuto</div><div class="panel-meta">18 GC en 11 fechas</div></div>
+        <div class="gc-chart">
+          <div class="gc-band hot"><div class="gc-band-label">01–30'</div><div class="gc-band-val hot">5</div><div style="font-size:9px;color:var(--danger);font-family:'JetBrains Mono',monospace;margin-top:4px;">27.8%</div></div>
+          <div class="gc-band hot"><div class="gc-band-label">31–45'</div><div class="gc-band-val hot">6</div><div style="font-size:9px;color:var(--danger);font-family:'JetBrains Mono',monospace;margin-top:4px;">33.3%</div></div>
+          <div class="gc-band warm"><div class="gc-band-label">46–60'</div><div class="gc-band-val warm">3</div><div style="font-size:9px;color:var(--warn);font-family:'JetBrains Mono',monospace;margin-top:4px;">16.7%</div></div>
+          <div class="gc-band warm"><div class="gc-band-label">61–75'</div><div class="gc-band-val warm">2</div><div style="font-size:9px;color:var(--warn);font-family:'JetBrains Mono',monospace;margin-top:4px;">11.1%</div></div>
+          <div class="gc-band cool"><div class="gc-band-label">76–90'</div><div class="gc-band-val cool">0</div><div style="font-size:9px;color:var(--text-mute);font-family:'JetBrains Mono',monospace;margin-top:4px;">0%</div></div>
+          <div class="gc-band warm"><div class="gc-band-label">90+'</div><div class="gc-band-val warn">2</div><div style="font-size:9px;color:var(--warn);font-family:'JetBrains Mono',monospace;margin-top:4px;">11.1%</div></div>
+        </div>
+        <div style="margin-top:14px;padding:10px 14px;background:rgba(255,77,77,.07);border-radius:6px;border:1px solid rgba(255,77,77,.25);">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--danger);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">⚠ Zona Roja: 31'–45'</div>
+          <div style="font-size:12px;color:var(--text-dim);">6 de 18 GC (33%) ocurrieron en esa franja. Pico máximo de vulnerabilidad en el tramo final de la primera parte.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-title">Goles a favor · Minuto</div><div class="panel-meta">8 GF totales</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+          <div style="background:var(--bg-2);border-radius:7px;padding:14px;text-align:center;border:1px solid rgba(255,204,0,.2);">
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;">1ª Parte</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;color:var(--warn);line-height:1;">2</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);margin-top:4px;">F4(44') · F10(6')</div>
+          </div>
+          <div style="background:var(--bg-2);border-radius:7px;padding:14px;text-align:center;border:1px solid rgba(214,43,43,.2);">
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;">2ª Parte</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;color:var(--accent);line-height:1;">6</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);margin-top:4px;">75% de sus goles</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-dim);line-height:1.6;padding:10px 14px;background:rgba(214,43,43,.05);border-radius:6px;border:1px solid rgba(214,43,43,.2);">
+          <strong style="color:var(--accent);">Conclusión clave:</strong> El Nacional es peligroso en la 2ª parte — especialmente a través del banco. Nazareno #39 (90'+3'), Garrido #8 (antes de ser titular) y Angulo #99 pueden definir. No relajar la vigilancia defensiva en los últimos 20 minutos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="section">
+    <div class="section-head"><div class="section-title">Lecturas tácticas <span>Confirmadas en 11 fechas</span></div></div>
+    <div class="g3">
+      <div class="insight">
+        <span class="insight-tag">SISTEMA</span>
+        <div class="insight-title">3-4-1-2 consolidado · bloque fijo</div>
+        <div class="insight-body">10 de 11 partidos en 3-4-1-2. El bloque de cuatro Vaca–Cabezas–Estupiñán–Saya lleva 6 partidos intacto. Para F12, la estructura defensiva rival es completamente predecible.</div>
+      </div>
+      <div class="insight">
+        <span class="insight-tag">CAMBIOS · CONTEXTO</span>
+        <div class="insight-title">0 cambios cuando van ganando</div>
+        <div class="insight-body">De 39 sustituciones registradas: <strong>22 con el marcador en contra</strong> (avg 67'), <strong>17 empatados</strong> (avg 68'), y <strong>cero cuando ganaban</strong>. El DT solo reacciona, nunca consolida ventajas.</div>
+      </div>
+      <div class="insight">
+        <span class="insight-tag">VULNERABILIDAD</span>
+        <div class="insight-title">11 GC en los primeros 45'</div>
+        <div class="insight-body">El pico máximo de concesión es entre el <strong>31' y el 45'</strong> (6 GC, 33%). La defensa pierde concentración antes del descanso. Atacar en ese intervalo con intensidad alta es la estrategia de mayor retorno.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div>El Nacional · Informe Scouting · Liga Ecuabet Serie B 2026</div>
+    <div>DT Edmundo Méndez · 11 Fechas · Preparación F12</div>
+  </div>
+</section>
+
+<!-- SUBSTITUTION ANALYSIS VIEW -->
+<section class="view" id="view-subs">
+  <button class="back-btn" onclick="setView('dashboard')">← Volver al dashboard</button>
+  <div class="section-head"><div class="section-title">Análisis de sustituciones <span>11 fechas · 39 cambios registrados</span></div></div>
+
+  <div class="g2" style="margin-bottom:24px;">
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">Contexto de las sustituciones</div><div class="panel-meta">Estado del marcador al momento del cambio</div></div>
+      <div style="margin-bottom:12px;font-size:12px;color:var(--text-dim);line-height:1.6;">El DT realiza cambios <strong style="color:var(--danger)">reactivos en el 56%</strong> de los casos (perdiendo) y <strong style="color:var(--warn)">defensivos-correctivos en el 44%</strong> (empatado). Nunca ha realizado un cambio estando ganando — el equipo no sabe gestionar ventajas.</div>
+      <div class="ctx-bars">
+        <div class="ctx-row">
+          <div class="ctx-label" style="color:var(--danger);">PERDIENDO</div>
+          <div class="ctx-track"><div class="ctx-fill losing" style="width:56%;">22 cambios · avg 67'</div></div>
+          <div class="ctx-count" style="color:var(--danger);">22</div>
+        </div>
+        <div class="ctx-row">
+          <div class="ctx-label" style="color:var(--warn);">EMPATADO</div>
+          <div class="ctx-track"><div class="ctx-fill tied" style="width:44%;">17 cambios · avg 68'</div></div>
+          <div class="ctx-count" style="color:var(--warn);">17</div>
+        </div>
+        <div class="ctx-row">
+          <div class="ctx-label" style="color:var(--success);">GANANDO</div>
+          <div class="ctx-track"><div class="ctx-fill winning" style="width:0%;"></div></div>
+          <div class="ctx-count" style="color:var(--text-mute);">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">Suplentes de alto impacto</div><div class="panel-meta">Jugadores que entran con mayor frecuencia</div></div>
+      <table class="risk-table">
+        <thead><tr><th>#</th><th>Jugador</th><th>Entradas</th><th>Avg min</th><th>Rol</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:var(--accent);">38</strong></td><td><strong>M. MARIÑO</strong></td><td>5 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">74'</td><td style="font-size:10.5px;color:var(--text-dim);">DC de emergencia</td></tr>
+          <tr><td><strong style="color:var(--accent);">39</strong></td><td><strong>J. NAZARENO</strong></td><td>5 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">58'</td><td style="font-size:10.5px;color:var(--text-dim);">MC reactivo · <strong style="color:var(--success);">GOL F7</strong></td></tr>
+          <tr><td><strong style="color:var(--danger);">36</strong></td><td><strong style="color:var(--danger);">M. LOZANO</strong></td><td>4 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">64'</td><td style="font-size:10.5px;color:var(--danger);">2 ROJAS como suplente</td></tr>
+          <tr><td><strong style="color:var(--accent);">46</strong></td><td><strong>E. POAQUIZA</strong></td><td>4 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">68'</td><td style="font-size:10.5px;color:var(--text-dim);">MC/extremo apoyo</td></tr>
+          <tr><td><strong style="color:var(--accent);">54</strong></td><td><strong>J. MAYORGA</strong></td><td>3 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">76'</td><td style="font-size:10.5px;color:var(--text-dim);">CAM goleador (1 gol F3)</td></tr>
+          <tr><td><strong style="color:var(--warn);">99</strong></td><td><strong>A. ANGULO</strong></td><td>3 veces</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">60'</td><td style="font-size:10.5px;color:var(--text-dim);">MC/FW · riesgo amarilla</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MOST SUBBED OUT -->
+  <div class="section-head"><div class="section-title">Jugadores más reemplazados <span>Contexto y patrón por jugador</span></div></div>
+  <div class="sub-matrix" id="sub-matrix"></div>
+
+  <!-- DISCIPLINA -->
+  <div class="section-head" style="margin-top:32px;"><div class="section-title">Estado disciplinario <span>Acumulado 11 fechas</span></div></div>
+  <div class="panel">
+    <table class="risk-table">
+      <thead><tr><th>#</th><th>Jugador</th><th>🟥 Rojas</th><th>🟨 Amarillas</th><th>Partidos afectados</th><th>Riesgo F12</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--danger);">36</strong></td><td><strong style="color:var(--danger);">M. LOZANO</strong></td><td style="color:var(--danger);font-weight:700;">2 rojas</td><td>—</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F8(78') · F10(80') suplente</td><td style="color:var(--danger);font-weight:700;font-size:11px;">⚠ BOMBA — forzar contacto si ingresa</td></tr>
+        <tr><td><strong style="color:var(--warn);">35</strong></td><td><strong>J. LEÓN</strong></td><td style="color:var(--danger);">1 roja</td><td style="color:var(--warn);">4 amarillas</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F3·F9·F10(×2) + F4🟥</td><td style="color:var(--warn);font-size:11px;">ALTO — historial más cargado del plantel</td></tr>
+        <tr><td><strong>34</strong></td><td>A. PILOSO</td><td style="color:var(--danger);">1 roja</td><td>—</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F8(58') directa</td><td style="font-size:11px;color:var(--text-dim);">Bajo — puede no estar disponible</td></tr>
+        <tr><td><strong style="color:var(--warn);">16</strong></td><td>W. ESTUPIÑÁN</td><td>—</td><td style="color:var(--warn);">3 amarillas</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F6·F8·F9</td><td style="color:var(--warn);font-size:11px;">ALTO — DC central, explotar con presión</td></tr>
+        <tr><td><strong style="color:var(--warn);">59</strong></td><td>R. SAYA</td><td>—</td><td style="color:var(--warn);">3 amarillas</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F3·F6·F7</td><td style="color:var(--warn);font-size:11px;">ALTO — banda izq., atacar en 1ª parte</td></tr>
+        <tr><td><strong>51</strong></td><td>J. QUINTERO</td><td>—</td><td>2 amarillas</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F6·F10</td><td style="font-size:11px;color:var(--text-dim);">MEDIO — puede ser titular F12</td></tr>
+        <tr><td><strong>55</strong></td><td>I. ORTEGA</td><td>—</td><td>2 amarillas</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;">F4·F11</td><td style="font-size:11px;color:var(--text-dim);">BAJO — suplente habitual</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MATCH DETAIL VIEWS -->
+<section class="view" id="view-match-1"></section>
+<section class="view" id="view-match-2"></section>
+<section class="view" id="view-match-3"></section>
+<section class="view" id="view-match-4"></section>
+<section class="view" id="view-match-5"></section>
+<section class="view" id="view-match-6"></section>
+<section class="view" id="view-match-7"></section>
+<section class="view" id="view-match-8"></section>
+<section class="view" id="view-match-9"></section>
+<section class="view" id="view-match-10"></section>
+<section class="view" id="view-match-11"></section>
+
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const MATCHES=[{id:1,round:"01",date:"F1·2026",rival:"INDEPENDIENTE JUNIORS",formation:"4-3-3",result:{home:0,away:1,venue:"home",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"LD",x:15,y:70,minOut:90},{n:38,name:"M. MARIÑO",full:"MARIÑO PARRA, MAURO P.",pos:"DC",x:37,y:70,minOut:90},{n:56,name:"A. VALENCIA",full:"VALENCIA MACÍAS, ALAN S.",pos:"DC",x:63,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"LI",x:85,y:70,minOut:90},{n:39,name:"J. NAZARENO",full:"NAZARENO HURTADO, JOSHUA E.",pos:"MC",x:25,y:50,minOut:61},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"MC",x:50,y:50,minOut:80},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"MC",x:75,y:50,minOut:77},{n:37,name:"B. DE JESÚS",full:"DE JESÚS CRIBAN, BERLÉN M.",pos:"EI",x:20,y:22,minOut:61},{n:99,name:"A. ANGULO",full:"ANGULO VARDALES, ALEXANDER D.",pos:"DC",x:50,y:22,minOut:90},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"ED",x:80,y:22,minOut:90,captain:true}],subs:[{time:61,outN:37,outName:"DE JESÚS",inN:46,inName:"POAQUIZA",ctx:"TIED"},{time:61,outN:39,outName:"NAZARENO",inN:49,inName:"ERAZO",ctx:"TIED"},{time:77,outN:54,outName:"MAYORGA",inN:50,inName:"GUARNIZO",ctx:"LOSING"},{time:80,outN:35,outName:"LEÓN",inN:43,inName:"ÁVILA",ctx:"LOSING"}],events:[{time:"65'",type:"danger",text:"Gol RIVAL · Pérez Tica, Jeremías (0-1)",icon:"⚽"}]},
+{id:2,round:"02",date:"F2·2026",rival:"L.D.U. PORTOVIEJO",formation:"3-4-1-2",result:{home:2,away:1,venue:"away",points:0},noSubData:true,starters:[{n:22,name:"S. ZUMBA",full:"ZUMBA NEACATO, SEBASTIÁN A.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"DC",x:50,y:70,minOut:90},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:75,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"MC",x:15,y:52,minOut:90},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"MC",x:38,y:52,minOut:90},{n:56,name:"A. VALENCIA",full:"VALENCIA MACÍAS, ALAN S.",pos:"MC",x:62,y:52,minOut:90,goal:"76'"},{n:99,name:"A. ANGULO",full:"ANGULO VARDALES, ALEXANDER D.",pos:"MC",x:85,y:52,minOut:90},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"CAM",x:50,y:34,minOut:90},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:90},{n:37,name:"B. DE JESÚS",full:"DE JESÚS CRIBAN, BERLÉN M.",pos:"FW",x:65,y:16,minOut:90}],subs:[],events:[{time:"76'",type:"goal",text:"GOL A. VALENCIA #56 (1-2)",icon:"⚽"},{time:"29'",type:"danger",text:"Gol RIVAL · Espínola Ruiz (1-0 rival)",icon:"⚽"},{time:"90+5'",type:"danger",text:"Gol RIVAL · Núñez, Damián (2-1)",icon:"⚽"}]},
+{id:3,round:"03",date:"F3·2026",rival:"CUENCA JRS",formation:"3-4-1-2",result:{home:1,away:2,venue:"home",points:0},noSubData:false,starters:[{n:22,name:"S. ZUMBA",full:"ZUMBA NEACATO, SEBASTIÁN A.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"MC",x:15,y:52,minOut:82,yellow:"25'"},{n:39,name:"J. NAZARENO",full:"NAZARENO HURTADO, JOSHUA E.",pos:"MC",x:38,y:52,minOut:46},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"MC",x:62,y:52,minOut:90,goal:"53'",yellow:"54'"},{n:56,name:"A. VALENCIA",full:"VALENCIA MACÍAS, ALAN S.",pos:"MC",x:85,y:52,minOut:71,yellow:"62'"},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"CAM",x:50,y:34,minOut:67},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:82},{n:99,name:"A. ANGULO",full:"ANGULO VARDALES, ALEXANDER D.",pos:"FW",x:65,y:16,minOut:90}],subs:[{time:46,outN:39,outName:"NAZARENO",inN:51,inName:"QUINTERO",ctx:"LOSING"},{time:67,outN:14,outName:"LARA",inN:38,inName:"MARIÑO",ctx:"LOSING"},{time:71,outN:56,outName:"VALENCIA",inN:55,inName:"ORTEGA",ctx:"LOSING"},{time:82,outN:28,outName:"BORJA",inN:46,inName:"POAQUIZA",ctx:"LOSING"},{time:82,outN:35,outName:"LEÓN",inN:50,inName:"GUARNIZO",ctx:"LOSING"}],events:[{time:"3'",type:"danger",text:"Gol RIVAL · Valencia Batioja (0-1)",icon:"⚽"},{time:"25'",type:"yellow",text:"Amarilla J. LEÓN #35",icon:"🟨"},{time:"53'",type:"goal",text:"GOL J. MAYORGA #54 (1-1)",icon:"⚽"},{time:"54'",type:"yellow",text:"Amarilla J. MAYORGA #54",icon:"🟨"},{time:"57'",type:"danger",text:"Gol RIVAL · Valencia Batioja (1-2)",icon:"⚽"},{time:"62'",type:"yellow",text:"Amarilla A. VALENCIA #56",icon:"🟨"}]},
+{id:4,round:"04",date:"F4·2026",rival:"SOC. DEP. SANTO DOMINGO",formation:"3-4-1-2",result:{home:1,away:1,venue:"away",points:1},noSubData:false,starters:[{n:22,name:"S. ZUMBA",full:"ZUMBA NEACATO, SEBASTIÁN A.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"MC",x:15,y:52,minOut:90,yellow:"24'"},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:38,y:52,minOut:78,yellow:"35'"},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"MC",x:62,y:52,minOut:90},{n:56,name:"A. VALENCIA",full:"VALENCIA MACÍAS, ALAN S.",pos:"MC",x:85,y:52,minOut:90},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"CAM",x:50,y:34,minOut:78},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:81,goal:"44'"},{n:55,name:"I. ORTEGA",full:"ORTEGA PRADO, ISAAC STEVEEN",pos:"FW",x:65,y:16,minOut:63,yellow:"19'"}],subs:[{time:63,outN:55,outName:"ORTEGA",inN:54,inName:"MAYORGA",ctx:"TIED"},{time:78,outN:50,outName:"GUARNIZO",inN:36,inName:"LOZANO",ctx:"TIED"},{time:78,outN:14,outName:"LARA",inN:38,inName:"MARIÑO",ctx:"TIED"},{time:81,outN:28,outName:"BORJA",inN:37,inName:"DE JESÚS",ctx:"TIED"}],events:[{time:"19'",type:"yellow",text:"Amarilla I. ORTEGA #55",icon:"🟨"},{time:"24'",type:"yellow",text:"Amarilla J. LEÓN #35",icon:"🟨"},{time:"35'",type:"yellow",text:"Amarilla J. GUARNIZO #50",icon:"🟨"},{time:"44'",type:"goal",text:"GOL F. BORJA #28 (0-1 → viajando, fue al HT 1-0 EN CONTRA pero Borja marca antes)",icon:"⚽"},{time:"57'",type:"danger",text:"Gol RIVAL · Arce Chala (1-1)",icon:"⚽"},{time:"87'",type:"red",text:"EXPULSIÓN J. LEÓN #35 (roja directa)",icon:"🟥"}]},
+{id:5,round:"05",date:"F5·2026",rival:"ATLÉTICO ROJIBLANCO",formation:"3-4-1-2",result:{home:1,away:1,venue:"home",points:1},noSubData:false,starters:[{n:22,name:"S. ZUMBA",full:"ZUMBA NEACATO, SEBASTIÁN A.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:36,name:"M. LOZANO",full:"LOZANO ANALUISA, MATEO S.",pos:"MC",x:15,y:52,minOut:66},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:38,y:52,minOut:90},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"MC",x:62,y:52,minOut:90},{n:56,name:"A. VALENCIA",full:"VALENCIA MACÍAS, ALAN S.",pos:"MC",x:85,y:52,minOut:75},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"CAM",x:50,y:34,minOut:46},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"FW",x:35,y:16,minOut:90},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:65,y:16,minOut:75,goal:"48'"}],subs:[{time:46,outN:14,outName:"LARA",inN:8,inName:"GARRIDO",ctx:"LOSING"},{time:66,outN:36,outName:"LOZANO",inN:43,inName:"ÁVILA",ctx:"TIED"},{time:75,outN:28,outName:"BORJA",inN:37,inName:"DE JESÚS",ctx:"TIED"},{time:75,outN:56,outName:"VALENCIA",inN:38,inName:"MARIÑO",ctx:"TIED"}],events:[{time:"35'",type:"danger",text:"Gol RIVAL · Leiton Lamilla (0-1)",icon:"⚽"},{time:"48'",type:"goal",text:"GOL F. BORJA #28 (1-1)",icon:"⚽"}]},
+{id:6,round:"06",date:"F6·2026",rival:"CUMBAYA FC",formation:"3-4-1-2",result:{home:2,away:1,venue:"away",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true,yellow:"70'"},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90,yellow:"62'"},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90,yellow:"35'"},{n:34,name:"A. PILOSO",full:"PILOSO MORALES, ANTHONY J.",pos:"MC",x:15,y:52,minOut:90},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:38,y:52,minOut:72},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"MC",x:62,y:52,minOut:51,yellow:"30'"},{n:40,name:"L. BENALCÁZAR",full:"BENALCÁZAR VEINTIMILLA, LUIS A.",pos:"MC",x:85,y:52,minOut:51},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"CAM",x:50,y:34,minOut:72},{n:8,name:"C. GARRIDO",full:"GARRIDO PIZA, CARLOS J.",pos:"FW",x:35,y:16,minOut:90,goal:"81'"},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:65,y:16,minOut:90}],subs:[{time:51,outN:40,outName:"BENALCÁZAR",inN:46,inName:"POAQUIZA",ctx:"LOSING"},{time:51,outN:51,outName:"QUINTERO",inN:99,inName:"ANGULO",ctx:"LOSING"},{time:72,outN:50,outName:"GUARNIZO",inN:14,inName:"LARA",ctx:"LOSING"},{time:72,outN:54,outName:"MAYORGA",inN:39,inName:"NAZARENO",ctx:"LOSING"}],events:[{time:"24'",type:"danger",text:"Gol RIVAL · Quiñonez Preciado (0-1)",icon:"⚽"},{time:"30'",type:"yellow",text:"Amarilla J. QUINTERO #51",icon:"🟨"},{time:"35'",type:"yellow",text:"Amarilla R. SAYA #59",icon:"🟨"},{time:"41'",type:"danger",text:"Gol RIVAL · Díaz Prado (0-2)",icon:"⚽"},{time:"70'",type:"yellow",text:"Amarilla R. CABEZAS #4 (capitán)",icon:"🟨"},{time:"81'",type:"goal",text:"GOL C. GARRIDO #8 (1-2)",icon:"⚽"},{time:"90+3'",type:"yellow",text:"Amarilla A. ANGULO #99 (suplente)",icon:"🟨"}]},
+{id:7,round:"07",date:"F7·2026",rival:"VINOTINTO DEL ECUADOR FC",formation:"3-4-1-2",result:{home:1,away:2,venue:"home",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90,yellow:"86'"},{n:34,name:"A. PILOSO",full:"PILOSO MORALES, ANTHONY J.",pos:"MC",x:15,y:52,minOut:90},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:38,y:52,minOut:58},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"MC",x:62,y:52,minOut:83},{n:99,name:"A. ANGULO",full:"ANGULO VARDALES, ALEXANDER D.",pos:"MC",x:85,y:52,minOut:90},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"CAM",x:50,y:34,minOut:90},{n:8,name:"C. GARRIDO",full:"GARRIDO PIZA, CARLOS J.",pos:"FW",x:35,y:16,minOut:70},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:65,y:16,minOut:90}],subs:[{time:58,outN:50,outName:"GUARNIZO",inN:39,inName:"NAZARENO",ctx:"LOSING"},{time:70,outN:8,outName:"GARRIDO",inN:36,inName:"LOZANO",ctx:"LOSING"},{time:83,outN:14,outName:"LARA",inN:51,inName:"QUINTERO",ctx:"LOSING"}],events:[{time:"12'",type:"danger",text:"Gol RIVAL · Lugo Quiñonez (0-1)",icon:"⚽"},{time:"59'",type:"danger",text:"Gol RIVAL · Curcio, Rodrigo (0-2)",icon:"⚽"},{time:"86'",type:"yellow",text:"Amarilla R. SAYA #59",icon:"🟨"},{time:"90+3'",type:"goal",text:"GOL J. NAZARENO #39 (1-2) · suplente",icon:"⚽"}]},
+{id:8,round:"08",date:"F8·2026",rival:"GUALACEO S.C.",formation:"3-4-1-2",result:{home:2,away:0,venue:"away",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90,yellow:"62'"},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:8,name:"C. GARRIDO",full:"GARRIDO PIZA, CARLOS J.",pos:"MC",x:15,y:52,minOut:46},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"MC",x:38,y:52,minOut:83},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:62,y:52,minOut:90},{n:34,name:"A. PILOSO",full:"PILOSO MORALES, ANTHONY J.",pos:"MC",x:85,y:52,minOut:58},{n:54,name:"J. MAYORGA",full:"MAYORGA DEL POZO, JOSUÉ D.",pos:"CAM",x:50,y:34,minOut:90},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:76},{n:99,name:"A. ANGULO",full:"ANGULO VARDALES, ALEXANDER D.",pos:"FW",x:65,y:16,minOut:46,yellow:"45'"}],subs:[{time:46,outN:8,outName:"GARRIDO",inN:36,inName:"LOZANO",ctx:"LOSING"},{time:46,outN:99,outName:"ANGULO",inN:39,inName:"NAZARENO",ctx:"LOSING"},{time:76,outN:28,outName:"BORJA",inN:46,inName:"POAQUIZA",ctx:"LOSING"},{time:83,outN:14,outName:"LARA",inN:35,inName:"LEÓN",ctx:"LOSING"}],events:[{time:"10'",type:"danger",text:"Gol RIVAL · Salazar Guagua (0-1)",icon:"⚽"},{time:"37'",type:"danger",text:"Gol RIVAL · Lugo Cortez (0-2)",icon:"⚽"},{time:"45'",type:"yellow",text:"Amarilla A. ANGULO #99",icon:"🟨"},{time:"58'",type:"red",text:"EXPULSIÓN A. PILOSO #34 (roja directa)",icon:"🟥"},{time:"62'",type:"yellow",text:"Amarilla W. ESTUPIÑÁN #16",icon:"🟨"},{time:"78'",type:"red",text:"EXPULSIÓN M. LOZANO #36 (2ª roja como suplente)",icon:"🟥"}]},
+{id:9,round:"09",date:"F9·2026",rival:"22 DE JULIO FC",formation:"3-4-1-2",result:{home:1,away:1,venue:"home",points:1},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90,yellow:"39'"},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:8,name:"C. GARRIDO",full:"GARRIDO PIZA, CARLOS J.",pos:"MC",x:15,y:52,minOut:77},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"MC",x:38,y:52,minOut:90},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:62,y:52,minOut:88},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"MC",x:85,y:52,minOut:66},{n:44,name:"I. CHICAIZA",full:"CHICAIZA PALACIOS, IVÁN M.",pos:"CAM",x:50,y:34,minOut:66},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:90,goal:"9'"},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"FW",x:65,y:16,minOut:90,yellow:"81'"}],subs:[{time:66,outN:44,outName:"CHICAIZA",inN:99,inName:"ANGULO",ctx:"TIED"},{time:66,outN:51,outName:"QUINTERO",inN:39,inName:"NAZARENO",ctx:"TIED"},{time:77,outN:8,outName:"GARRIDO",inN:54,inName:"MAYORGA",ctx:"TIED"},{time:88,outN:50,outName:"GUARNIZO",inN:38,inName:"MARIÑO",ctx:"TIED"}],events:[{time:"9'",type:"goal",text:"GOL F. BORJA #28 (1-0) · minuto más temprano",icon:"⚽"},{time:"39'",type:"yellow",text:"Amarilla W. ESTUPIÑÁN #16",icon:"🟨"},{time:"40'",type:"danger",text:"Gol RIVAL · Caicedo Mina (1-1)",icon:"⚽"},{time:"81'",type:"yellow",text:"Amarilla J. LEÓN #35",icon:"🟨"}]},
+{id:10,round:"10",date:"F10·2026",rival:"A.D. 9 DE OCTUBRE",formation:"3-4-1-2",result:{home:3,away:1,venue:"away",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:8,name:"C. GARRIDO",full:"GARRIDO PIZA, CARLOS J.",pos:"MC",x:15,y:52,minOut:62},{n:14,name:"T. LARA",full:"LARA MINDA, TEDDYE S.",pos:"MC",x:38,y:52,minOut:90},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:62,y:52,minOut:90},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"MC",x:85,y:52,minOut:90,yellow:"32'"},{n:37,name:"B. DE JESÚS",full:"DE JESÚS CRIBAN, BERLÉN M.",pos:"CAM",x:50,y:34,minOut:62,yellow:"11'"},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:90},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"FW",x:65,y:16,minOut:87,goal:"6'",yellow:"74'"}],subs:[{time:62,outN:8,outName:"GARRIDO",inN:36,inName:"LOZANO",ctx:"LOSING"},{time:62,outN:37,outName:"DE JESÚS",inN:38,inName:"MARIÑO",ctx:"LOSING"},{time:87,outN:51,outName:"QUINTERO",inN:54,inName:"MAYORGA",ctx:"LOSING"}],events:[{time:"6'",type:"goal",text:"GOL J. QUINTERO #51 (0-1)",icon:"⚽"},{time:"11'",type:"yellow",text:"Amarilla B. DE JESÚS #37",icon:"🟨"},{time:"32'",type:"yellow",text:"Amarilla J. LEÓN #35",icon:"🟨"},{time:"34'",type:"danger",text:"Gol RIVAL · Johnson Mina (1-1)",icon:"⚽"},{time:"40'",type:"danger",text:"Gol RIVAL · Moreira Mora (2-1)",icon:"⚽"},{time:"74'",type:"yellow",text:"Amarilla J. QUINTERO #51",icon:"🟨"},{time:"80'",type:"red",text:"EXPULSIÓN M. LOZANO #36 · 2ª roja como suplente",icon:"🟥"},{time:"90+4'",type:"danger",text:"Gol RIVAL · Mejía Perlaza (3-1)",icon:"⚽"}]},
+{id:11,round:"11",date:"F11·2026",rival:"SAN ANTONIO FC",formation:"3-4-1-2",result:{home:1,away:0,venue:"away",points:0},noSubData:false,starters:[{n:12,name:"M. VACA",full:"VACA LOY, MIJAIL V.",pos:"GK",x:50,y:88,minOut:90},{n:4,name:"R. CABEZAS",full:"CABEZAS BRIONES, ROMMEL A.",pos:"DC",x:25,y:70,minOut:90,captain:true},{n:16,name:"W. ESTUPIÑÁN",full:"ESTUPIÑÁN ORTIZ, WILDER A.",pos:"DC",x:50,y:70,minOut:90},{n:59,name:"R. SAYA",full:"SAYA PAREDES, REIXON D.",pos:"DC",x:75,y:70,minOut:90},{n:35,name:"J. LEÓN",full:"LEÓN QUIÑONEZ, JOSEPH A.",pos:"MC",x:15,y:52,minOut:90},{n:40,name:"L. BENALCÁZAR",full:"BENALCÁZAR VEINTIMILLA, LUIS A.",pos:"MC",x:38,y:52,minOut:63},{n:50,name:"J. GUARNIZO",full:"GUARNIZO HIPOCURO, JUAN DIEGO",pos:"MC",x:62,y:52,minOut:90},{n:51,name:"J. QUINTERO",full:"QUINTERO CUERO, JAY XAVIER",pos:"MC",x:85,y:52,minOut:63},{n:46,name:"E. POAQUIZA",full:"POAQUIZA MALES, EDISON DAVID",pos:"CAM",x:50,y:34,minOut:46},{n:28,name:"F. BORJA",full:"BORJA MENESES, FRICSON A.",pos:"FW",x:35,y:16,minOut:52},{n:55,name:"I. ORTEGA",full:"ORTEGA PRADO, ISAAC STEVEEN",pos:"FW",x:65,y:16,minOut:90,yellow:"30'"}],subs:[{time:46,outN:46,outName:"POAQUIZA",inN:39,inName:"NAZARENO",ctx:"TIED"},{time:52,outN:28,outName:"BORJA",inN:37,inName:"DE JESÚS",ctx:"TIED"},{time:63,outN:40,outName:"BENALCÁZAR",inN:14,inName:"LARA",ctx:"TIED"},{time:63,outN:51,outName:"QUINTERO",inN:99,inName:"ANGULO",ctx:"TIED"}],events:[{time:"30'",type:"yellow",text:"Amarilla I. ORTEGA #55",icon:"🟨"},{time:"68'",type:"danger",text:"Gol RIVAL · Chala Ocles, Jean Pierre (0-1)",icon:"⚽"}]}];
+
+// ============================================================
+// PLAYER AGGREGATION
+// ============================================================
+const PLAYERS={};
+const POS_ORDER={GK:1,DC:2,LD:3,LI:3,ED:4,EI:4,CAM:5,MC:6,FW:7};
+MATCHES.forEach(m=>{
+  m.starters.forEach(p=>{
+    if(!PLAYERS[p.n]) PLAYERS[p.n]={n:p.n,name:p.name,pos:p.pos,starts:0,subIn:0,subOut:0,mins:0,goals:0,yellows:0,reds:0,fechas:{},subOutDetails:[],subInDetails:[]};
+    const mins=p.minOut||90;
+    PLAYERS[p.n].fechas[m.id]={role:'starter',mins,goal:!!p.goal,yellow:!!p.yellow};
+    PLAYERS[p.n].starts++;
+    PLAYERS[p.n].mins+=mins;
+    if(p.goal)PLAYERS[p.n].goals++;
+    if(p.yellow)PLAYERS[p.n].yellows++;
+    if(p.red)PLAYERS[p.n].reds++;
+  });
+  if(!m.noSubData){
+    m.subs.forEach(s=>{
+      if(!PLAYERS[s.inN])PLAYERS[s.inN]={n:s.inN,name:s.inName,pos:'SUB',starts:0,subIn:0,subOut:0,mins:0,goals:0,yellows:0,reds:0,fechas:{},subOutDetails:[],subInDetails:[]};
+      const mIn=90-s.time;
+      if(!PLAYERS[s.inN].fechas[m.id]) PLAYERS[s.inN].fechas[m.id]={role:'sub',mins:mIn,goal:false,yellow:false};
+      PLAYERS[s.inN].subIn++;
+      PLAYERS[s.inN].mins+=mIn;
+      PLAYERS[s.inN].subInDetails.push({match:m.id,min:s.time,ctx:s.ctx||'?',rival:m.rival});
+      if(PLAYERS[s.outN]){
+        PLAYERS[s.outN].subOut++;
+        PLAYERS[s.outN].subOutDetails.push({match:m.id,min:s.time,ctx:s.ctx||'?',rival:m.rival});
+      }
+    });
+  }
+});
+// Manual reds
+if(PLAYERS[36])PLAYERS[36].reds=2;
+if(PLAYERS[35])PLAYERS[35].reds=1;
+if(PLAYERS[34])PLAYERS[34].reds=1;
+
+// ============================================================
+// HEATMAP
+// ============================================================
+function renderHeatmap(){
+  const table=document.getElementById('heatmap-table');
+  const sorted=Object.values(PLAYERS).filter(p=>p.starts>0||p.subIn>0).sort((a,b)=>{
+    const pa=POS_ORDER[a.pos?.split('/')[0]]||8,pb=POS_ORDER[b.pos?.split('/')[0]]||8;
+    return pa-pb||b.mins-a.mins;
+  });
+  let html=`<thead><tr><th style="width:40%">Jugador</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>F5</th><th>F6</th><th>F7</th><th>F8</th><th>F9</th><th>F10</th><th>F11</th><th style="text-align:right">Total</th></tr></thead><tbody>`;
+  sorted.forEach(p=>{
+    const cells=[1,2,3,4,5,6,7,8,9,10,11].map(fid=>{
+      const m=MATCHES.find(x=>x.id===fid);
+      const f=p.fechas[fid];
+      if(m?.noSubData && m.starters.find(s=>s.n===p.n)){
+        const st=m.starters.find(s=>s.n===p.n);
+        const gb=st.goal?` <span style="font-size:8px">⚽</span>`:'';
+        return `<td><span class="hc nd" title="F${fid}: sin datos cambios">${st.minOut||90}'</span>${gb}</td>`;
+      }
+      if(!f)return`<td><span class="hc none">—</span></td>`;
+      const cls=f.role==='starter'?'s':'sub';
+      const gb=f.goal?` <span style="font-size:8px">⚽</span>`:'';
+      const yb=f.yellow?` <span class="xi-yellow"></span>`:'';
+      return`<td><div style="display:inline-flex;align-items:center;"><span class="hc ${cls}">${f.mins}'</span>${gb}${yb}</div></td>`;
+    }).join('');
+    const rdBadge=p.reds>0?` <span style="display:inline-block;width:8px;height:11px;background:var(--danger);border-radius:1px;vertical-align:middle;margin-left:2px;"></span>`:'';
+    html+=`<tr><td><div class="hm-pl"><div class="hm-d">${p.n}</div><div><span class="hm-n">${p.name}</span><span class="hm-p">${p.pos||''}</span>${rdBadge}</div></div></td>${cells}<td style="text-align:right"><span class="ht-total">${p.mins}'</span></td></tr>`;
+  });
+  html+='</tbody>';
+  table.innerHTML=html;
+}
+renderHeatmap();
+
+// ============================================================
+// BARS
+// ============================================================
+function renderBars(){
+  const sorted=Object.values(PLAYERS).filter(p=>p.mins>0).sort((a,b)=>b.mins-a.mins).slice(0,12);
+  const max=sorted[0].mins;
+  document.getElementById('bar-list').innerHTML=sorted.map((p,i)=>`
+    <div class="bar-row">
+      <div class="bar-rank">${String(i+1).padStart(2,'0')}</div>
+      <div class="bar-body">
+        <div class="bar-info">
+          <div class="bar-name">${p.name} <span style="color:var(--text-mute);font-weight:400;font-family:'JetBrains Mono',monospace;font-size:9.5px;">#${p.n}</span>${p.goals>0?` <span style="font-size:9px">⚽${p.goals}</span>`:''}</div>
+          <div class="bar-min">${p.mins}'</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(p.mins/max*100).toFixed(1)}%;"></div></div>
+      </div>
+    </div>`).join('');
+}
+renderBars();
+
+// ============================================================
+// SUBSTITUTION ANALYSIS
+// ============================================================
+function renderSubMatrix(){
+  const container=document.getElementById('sub-matrix');
+  const topSubbedOut=[
+    {n:14,name:'T. LARA',pos:'CAM/MC',totalOut:5,avgMin:71,details:[{m:'F3',min:67,ctx:'LOSING',rival:'Cuenca JRS'},{m:'F4',min:78,ctx:'TIED',rival:'Sto. Domingo'},{m:'F5',min:46,ctx:'LOSING',rival:'Atl. Rojiblanco'},{m:'F7',min:83,ctx:'LOSING',rival:'Vinotinto'},{m:'F8',min:83,ctx:'LOSING',rival:'Gualaceo'}],note:'Sustituido 4/5 veces mientras perdía. Es el primer cambio táctico del DT cuando el plan no funciona. En F5 salió al HT por Garrido.'},
+    {n:28,name:'F. BORJA',pos:'FW · Máx. goleador',totalOut:5,avgMin:73,details:[{m:'F3',min:82,ctx:'LOSING',rival:'Cuenca JRS'},{m:'F4',min:81,ctx:'TIED',rival:'Sto. Domingo'},{m:'F5',min:75,ctx:'TIED',rival:'Atl. Rojiblanco'},{m:'F8',min:76,ctx:'LOSING',rival:'Gualaceo'},{m:'F11',min:52,ctx:'TIED',rival:'San Antonio'}],note:'Pese a ser el máximo goleador, es sacado con frecuencia — especialmente cuando el equipo no encuentra el gol. En F11 salió muy temprano (52\').'},
+    {n:50,name:'J. GUARNIZO',pos:'MC',totalOut:4,avgMin:74,details:[{m:'F7',min:58,ctx:'LOSING',rival:'Vinotinto'},{m:'F8',min:0,ctx:'—',rival:'No salió'},{m:'F9',min:88,ctx:'TIED',rival:'22 Jul.'},{m:'F4',min:78,ctx:'TIED',rival:'Sto. Dom.'},{m:'F6',min:72,ctx:'LOSING',rival:'Cumbayá'}],note:'Perfil de MC de trabajo. Suele ser relevado cuando el equipo busca mayor profundidad ofensiva o el DT reorganiza el mediocampo.'},
+    {n:51,name:'J. QUINTERO',pos:'MC/FW',totalOut:4,avgMin:67,details:[{m:'F6',min:51,ctx:'LOSING',rival:'Cumbayá'},{m:'F9',min:66,ctx:'TIED',rival:'22 Jul.'},{m:'F10',min:87,ctx:'LOSING',rival:'9 Octubre'},{m:'F11',min:63,ctx:'TIED',rival:'San Antonio'}],note:'Jugador de rotación. Cuando actúa como FW (F10 gol al 6\') puede impactar. Irregular: a veces sale antes del 70\', otras aguanta los 90\'.'},
+    {n:8,name:'C. GARRIDO',pos:'FW/MC',totalOut:4,avgMin:64,details:[{m:'F8',min:46,ctx:'LOSING',rival:'Gualaceo'},{m:'F9',min:77,ctx:'TIED',rival:'22 Jul.'},{m:'F10',min:62,ctx:'LOSING',rival:'9 Oct.'},{m:'F7',min:70,ctx:'LOSING',rival:'Vinotinto'}],note:'Goleó en F6 (81\') siendo titular. Cuando entra como suplente es peligroso — su conversión desde el banco lo convirtió en titular. Ahora cuando titular, sale en el 2T.'},
+    {n:35,name:'J. LEÓN',pos:'MC/FW',totalOut:2,avgMin:81,details:[{m:'F1',min:80,ctx:'LOSING',rival:'Ind. Juniors'},{m:'F3',min:82,ctx:'LOSING',rival:'Cuenca JRS'}],note:'Sale tarde (avg 81\'). Historial más cargado del equipo: 1 roja (F4) + 4 amarillas. Cuando juega, es el mediocentro defensivo con más presencia física — y el más propenso a tarjetas.'},
+  ];
+  container.innerHTML=topSubbedOut.map(p=>`
+    <div class="sub-player-card">
+      <div class="spc-head">
+        <div class="spc-dorsal">${p.n}</div>
+        <div class="spc-info">
+          <div class="spc-name">${p.name}</div>
+          <div class="spc-pos">${p.pos}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--accent);line-height:1;">${p.totalOut}×</div>
+          <div class="spc-stat">avg ${p.avgMin}'</div>
+        </div>
+      </div>
+      <div class="spc-body">
+        ${p.details.filter(d=>d.min>0).slice(0,5).map(d=>`
+          <div class="spc-event">
+            <div class="spc-min">${d.min}'</div>
+            <div class="spc-ctx">
+              <div class="spc-match">F${d.m?.replace('F','')||'?'} vs ${d.rival}</div>
+            </div>
+            <span class="spc-state ${d.ctx}">${d.ctx}</span>
+          </div>`).join('')}
+        <div style="margin-top:10px;padding:8px 0;border-top:1px solid var(--line);font-size:11px;color:var(--text-dim);line-height:1.55;">${p.note}</div>
+      </div>
+    </div>`).join('');
+}
+renderSubMatrix();
+
+// ============================================================
+// MATCH CARDS
+// ============================================================
+function resultInfo(m){
+  if(!m.result)return{cls:'draw',venue:'',myScore:'—',rivalScore:'—',home:'—',away:'—'};
+  const{home,away,venue}=m.result;
+  const my=venue==='home'?home:away,rv=venue==='home'?away:home;
+  return{myScore:my,rivalScore:rv,cls:my>rv?'win':my<rv?'loss':'draw',venue:venue==='home'?'LOCAL':'VISITANTE',home,away};
+}
+function renderCards(){
+  const grid=document.getElementById('matches-grid');
+  grid.innerHTML=MATCHES.map(m=>{
+    const ri=resultInfo(m);
+    const mini=(m.starters||[]).map(p=>{
+      const cls=p.captain?'captain':'';
+      return`<div class="mini-player ${cls}" style="left:${p.x}%;top:${p.y}%;">${p.n}</div>`;
+    }).join('');
+    const gc=(m.starters||[]).filter(p=>p.goal).length;
+    const yc=(m.starters||[]).filter(p=>p.yellow).length;
+    return`<div class="match-card" onclick="setView('match-${m.id}')">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="mc-tag">Fecha ${parseInt(m.round)}</div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);">${m.date}</span>
+        <span class="mc-result ${ri.cls}" style="margin-left:auto;">${m.result.home}—${m.result.away}</span>
+      </div>
+      <div class="mc-rival">vs ${m.rival}</div>
+      <div class="mc-formation">${m.formation} · ${ri.venue}</div>
+      <div class="mini-pitch">${mini}</div>
+      <div class="mc-stats">
+        <div><div class="mcs-val">${m.noSubData?'S/D':m.subs.length}</div><div class="mcs-lbl">Cambios</div></div>
+        <div><div class="mcs-val acc">${gc}</div><div class="mcs-lbl">Goles EN</div></div>
+        <div><div class="mcs-val warn">${yc}</div><div class="mcs-lbl">Amarillas</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderCards();
+
+// ============================================================
+// MATCH DETAIL RENDER
+// ============================================================
+function renderMatchViews(){
+  MATCHES.forEach(m=>{
+    const el=document.getElementById(`view-match-${m.id}`);
+    if(!el)return;
+    const ri=resultInfo(m);
+    if(!m.starters||m.starters.length===0){
+      el.innerHTML=`<button class="back-btn" onclick="setView('dashboard')">← Dashboard</button><div class="no-data" style="margin-top:20px;padding:22px;">Sin datos para esta fecha.</div>`;
+      return;
+    }
+    const isHome=m.result.venue==='home';
+    const myH=isHome?m.result.home:m.result.away;
+    const rvH=isHome?m.result.away:m.result.home;
+    const myCls=myH>rvH?'win':myH<rvH?'loss':'draw';
+    const rvCls=rvH>myH?'win':rvH<myH?'loss':'draw';
+
+    const pitchPls=m.starters.map(p=>`
+      <div class="pl ${p.pos==='GK'?'pl-gk':''}" style="left:${p.x}%;top:${p.y}%;">
+        <div class="pl-dorsal">
+          ${p.n}
+          ${p.captain?`<div class="pl-captain">C</div>`:''}
+          ${p.goal?`<div class="pl-event">⚽ ${p.goal}</div>`:''}
+          ${p.yellow?`<div class="pl-yellow" title="Amarilla ${p.yellow}"></div>`:''}
+        </div>
+        <div class="pl-name">${p.name}</div>
+      </div>`).join('');
+
+    const xiHTML=m.starters.slice().sort((a,b)=>a.y-b.y).map(p=>`
+      <div class="xi-row">
+        <div class="xi-dorsal ${p.pos==='GK'?'gk':''}">${p.n}</div>
+        <div><div class="xi-name">${p.full||p.name}</div></div>
+        <div class="xi-meta">
+          ${p.captain?`<span class="xi-captain">C</span>`:''}
+          ${p.goal?`<span style="font-size:10px">⚽</span>`:''}
+          ${p.yellow?`<span class="xi-yellow"></span>`:''}
+          <span class="xi-pos">${p.pos}</span>
+        </div>
+      </div>`).join('');
+
+    let subsHTML='';
+    if(m.noSubData){subsHTML=`<div class="no-data">Datos de sustituciones no disponibles</div>`;}
+    else if(!m.subs.length){subsHTML=`<div class="event-empty">Sin sustituciones registradas</div>`;}
+    else{subsHTML=`<div class="timeline">${m.subs.slice().sort((a,b)=>a.time-b.time).map(s=>`
+      <div class="tl-item">
+        <div class="tl-time">${s.time}'</div>
+        <div class="tl-change">
+          <span class="tl-out">${s.outName}</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);">#${s.outN}</span>
+          <span class="tl-arrow">↔</span>
+          <span class="tl-in">${s.inName}</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-mute);">#${s.inN}</span>
+          ${s.ctx?`<span class="tl-ctx ${s.ctx}">${s.ctx}</span>`:''}
+        </div>
+      </div>`).join('')}</div>`;}
+
+    const evHTML=m.events.length?m.events.slice().sort((a,b)=>parseInt(a.time)-parseInt(b.time)).map(e=>`
+      <div class="event-item ${e.type}">
+        <div class="ev-icon">${e.icon}</div>
+        <div class="ev-time ${e.type==='danger'||e.type==='red'?'danger':e.type==='yellow'?'':''}"><span style="${e.type==='danger'?'color:var(--danger)':e.type==='yellow'?'color:#ffd400':'color:var(--accent)'}">${e.time}</span></div>
+        <div class="ev-text">${e.text}</div>
+      </div>`).join(''):`<div class="event-empty">Sin eventos destacados</div>`;
+
+    el.innerHTML=`
+      <button class="back-btn" onclick="setView('dashboard')">← Dashboard</button>
+      <div class="match-hero">
+        <div class="fix-round">F${parseInt(m.round)}</div>
+        <div class="fix-info">
+          <div class="fix-label">Fecha ${parseInt(m.round)} · ${m.date}</div>
+          <div class="scoreboard">
+            <span class="sb-team ${isHome?'mine':''}">${isHome?'EL NACIONAL':m.rival}</span>
+            <div class="sb-score-wrap">
+              <span class="sb-score ${myCls}">${myH}</span>
+              <span class="sb-sep">—</span>
+              <span class="sb-score ${rvCls}">${rvH}</span>
+            </div>
+            <span class="sb-team ${isHome?'':''}">${isHome?m.rival:'EL NACIONAL'}</span>
+          </div>
+          <div style="display:flex;align-items:center;margin-top:8px;">
+            <span class="res-badge ${ri.cls}">${ri.cls==='win'?'VICTORIA':ri.cls==='draw'?'EMPATE':'DERROTA'} · ${m.result.points} pts</span>
+            <span class="res-venue">${ri.venue}</span>
+          </div>
+        </div>
+        <div class="fix-formation"><div class="ff-label">SISTEMA</div><div class="ff-value">${m.formation}</div></div>
+      </div>
+      <div class="detail-grid">
+        <div class="pitch-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div style="font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;">XI Inicial · ${m.formation}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--text-mute);">Ataque ↑</div>
+          </div>
+          <div class="pitch">
+            <div class="p-corner tl"></div><div class="p-corner tr"></div>
+            <div class="p-line p-halfway"></div><div class="p-line p-circle"></div>
+            <div class="p-circle-spot"></div><div class="p-box-top"></div><div class="p-area-top"></div>
+            ${pitchPls}
+          </div>
+        </div>
+        <div class="side-col">
+          <div class="side-panel">
+            <div class="sp-head"><div class="sp-icon">⚡</div><div class="sp-title">XI Titular</div><div class="sp-count">11 jugadores</div></div>
+            <div class="xi-list">${xiHTML}</div>
+          </div>
+          <div class="side-panel">
+            <div class="sp-head"><div class="sp-icon">↔</div><div class="sp-title">Variaciones</div><div class="sp-count">${m.noSubData?'S/D':m.subs.length+' cambios'}</div></div>
+            ${subsHTML}
+          </div>
+          <div class="side-panel">
+            <div class="sp-head"><div class="sp-icon">⚽</div><div class="sp-title">Eventos</div><div class="sp-count">${m.events.length} registros</div></div>
+            <div class="event-list">${evHTML}</div>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+renderMatchViews();
+
+// ============================================================
+// NAV
+// ============================================================
+function setView(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el=document.getElementById(`view-${view}`);
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+
+// ============================================================
+// PDF
+// ============================================================
+function exportPDF(){
+  document.body.classList.add('printing');
+  setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('printing'),500);},200);
+}
+
+// ── MOBILE TAB BAR ──
+function setActiveTab(btn) {
+  document.querySelectorAll('.mob-tab').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// ── MOBILE MATCH SCROLL ──
+function renderMobileMatchScroll() {
+  const wrap = document.getElementById('matches-scroll-mobile');
+  if(!wrap) return;
+  wrap.innerHTML = document.getElementById('matches-grid').innerHTML;
+}
+
+// ── MOBILE HEATMAP LIST ──
+function renderMobileHeatmap() {
+  const list = document.getElementById('hm-mobile-list');
+  if(!list) return;
+  const posOrder = {GK:1,DC:2,LD:3,LI:3,ED:4,EI:4,MC:5,CAM:6,SUB:9};
+  const players = Object.values(PLAYERS).sort((a,b)=>{
+    const pa = posOrder[a.pos?.split('/')[0]]||7, pb = posOrder[b.pos?.split('/')[0]]||7;
+    return pa-pb || b.total-a.total;
+  });
+  const fids = [1,2,3,4,5,6,7,8,9,10,11];
+  list.innerHTML = players.map(p => {
+    const dots = fids.map(fid => {
+      const m = MATCHES.find(x=>x.id===fid);
+      const f = p.fechas[fid];
+      if(m && m.noSubData && m.starters?.find(s=>s.n===p.n)) return `<div class="hm-mob-dot b" title="F${fid}">—</div>`;
+      if(!f) return `<div class="hm-mob-dot n" title="F${fid}">—</div>`;
+      return `<div class="hm-mob-dot ${f.role==='starter'?'s':'b'}" title="F${fid}: ${f.mins}'">${f.role==='starter'?'T':'S'}</div>`;
+    }).join('');
+    return `<div class="hm-mob-card">
+      <div class="hm-mob-dorsal">${p.n}</div>
+      <div style="flex:1;">
+        <div class="hm-mob-name">${p.name}</div>
+        <div class="hm-mob-dates" style="margin-top:5px;">${dots}</div>
+      </div>
+      <div class="hm-mob-total">${p.total}'</div>
+    </div>`;
+  }).join('');
+}
+
+// Init mobile extras after main render
+setTimeout(() => {
+  renderMobileMatchScroll();
+  renderMobileHeatmap();
+}, 100);
+
+// Sync bottom tab bar with top nav clicks
+const origSetView = setView;
+// Patch setView to also sync bottom tabs
+const _setView = window.setView;
+window.setView = function(view) {
+  _setView(view);
+  const tab = document.querySelector(`.mob-tab[data-view="${view}"]`);
+  setActiveTab(tab);
+};
+
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='p'){e.preventDefault();exportPDF();}});
+</script>
+</body>
+</html>
